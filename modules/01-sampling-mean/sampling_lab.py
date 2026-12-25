@@ -1,43 +1,50 @@
-"""STAT C1000. Simulations of sample means.
-
-The opening experiment builds on the El Camino fair-die activity, with new
-simulation, controls, plots and text outputs. See LICENSE-el-camino.txt.
-"""
+"""STAT C1000 | Shasta College. See LICENSE-el-camino.txt."""
 import math
 import numpy as np
 import matplotlib.pyplot as plt
 from IPython.display import display, Markdown
 
 NAVY, TEAL, RED = "#17334E", "#08776B", "#AC401C"
-DIE, WAIT = "Fair die", "Waiting times"
-SIZES = (1, 5, 20, 80)
+QUIZ, WAIT, NORMAL, BIMODAL = MODELS = ("Quiz scores", "Waiting times", "Normal", "Bimodal")
+SIZES = (1, 2, 5, 10, 20, 30, 50, 80)
+COMPARE = (1, 5, 30, 80)
 
 
 def parameters(model):
-    if model == DIE:
-        return 3.5, math.sqrt(35/12)
-    if model == WAIT:
-        return 10.0, 10.0
-    raise ValueError("Select a fair die or waiting times.")
+    return {QUIZ: (5, math.sqrt(5)), WAIT: (10, 10),
+            NORMAL: (0, 1), BIMODAL: (0, 1)}[model]
 
 
 def draw(model, n, repeats=10000, seed=2027):
-    """Each row is an independent sample. Keep one mean per row."""
     rng = np.random.default_rng(seed)
-    if model == DIE:
-        observations = rng.integers(1, 7, size=(repeats, n))
+    shape = (repeats, n)
+    if model == QUIZ:
+        x = 2*rng.integers(1, 5, size=shape)
     elif model == WAIT:
-        observations = rng.exponential(scale=10.0, size=(repeats, n))
+        x = rng.exponential(10, shape)
+    elif model == NORMAL:
+        x = rng.normal(size=shape)
+    elif model == BIMODAL:
+        # Equal mixture with variance 0.96**2 + 0.28**2 = 1.
+        x = rng.choice([-.96, .96], shape) + rng.normal(0, .28, shape)
     else:
         raise ValueError(model)
-    return observations[0], observations.mean(axis=1)
+    return x[0].copy(), x.mean(axis=1)
 
 
-def one_sample():
-    sample, means = draw(DIE, 5, 1)
-    print("Five independent rolls:", ", ".join(str(x) for x in sample))
-    print(f"One sample mean = {sample.sum()} / 5 = {means[0]:.2f}")
-    print("That sample contributes ONE value to a distribution of means.")
+def quiz():
+    scores = np.arange(2, 9, 2)
+    grid = (scores[:, None] + scores)/2
+    lines = ["**All 16 sample means** · Rows give the first score and columns give the second.",
+             "", "| First / second | 2 | 4 | 6 | 8 |", "|---|---:|---:|---:|---:|"]
+    for x, row in zip(scores, grid):
+        lines.append(f"| {x} | " + " | ".join(f"{m:g}" for m in row) + " |")
+    lines += ["", "**Exact sampling distribution**", "",
+              "| Sample mean | Frequency | Probability |", "|---:|---:|---:|"]
+    for m, count in zip(*np.unique(grid, return_counts=True)):
+        lines.append(f"| {m:g} | {count} | {count/16:.2%} |")
+    lines += ["", f"Mean of all 16 means = **{grid.mean():g}** · Standard deviation = **{grid.std():.3f}** points."]
+    display(Markdown(chr(10).join(lines)))
 
 
 def _finish(ax, title, xlabel, ylabel, lim, ticks, mu):
@@ -62,55 +69,50 @@ def _wait_hist(ax, means):
            color=TEAL, edgecolor="white", linewidth=.35)
 
 
-def show_run(model=DIE, n=5, repeats=10000, seed=2027):
-    """Show a population and one simulated sampling distribution."""
+
+def show_run(model=QUIZ, n=2, repeats=10000, seed=2027):
     mu, sigma = parameters(model)
     sample, means = draw(model, n, repeats, seed)
-    first = ", ".join(f"{x:.1f}" if model == WAIT else str(x) for x in sample[:5])
+    first = ", ".join(f"{x:g}" if model == QUIZ else f"{x:.2f}" for x in sample[:5])
     if n > 5:
         first += ", …"
-    unit = " minutes" if model == WAIT else ""
-    print(f"One sample (n = {n}): {first}   |   Mean of all {n} = {means[0]:.2f}{unit}")
-    print(f"{repeats:,} samples, each with {n} observations  →  {repeats:,} sample means")
-    print(f"Population mean = {mu:.2f}    Population SD = {sigma:.3f}")
-    print(f"Mean of means = {means.mean():.3f}    SD of means = {means.std(ddof=1):.3f}")
-    print(f"Theoretical standard error = {sigma:.3f} / √{n} = {sigma/math.sqrt(n):.3f}{unit}")
+    display(Markdown(
+        f"**First sample** ($n={n}$) · {first} &nbsp; → &nbsp; "
+        rf"$\bar x={means[0]:.2f}$ (using all {n} values)"+ "\n\n"
+        f"**{repeats:,} samples** × **{n} observations** → **{repeats:,} sample means**\n\n"
+        "| Distribution | Mean | Standard deviation |\n|---|---:|---:|\n"
+        rf"| Population | $\mu={mu:g}$ | $\sigma={sigma:.3f}$ |" + "\n"
+        rf"| Sample means · theory | $\mu_{{\bar X}}={mu:g}$ | $\sigma_{{\bar X}}=\sigma/\sqrt{{{n}}}={sigma/math.sqrt(n):.3f}$ |" + "\n"
+        f"| Sample means · simulation | {means.mean():.3f} | {means.std(ddof=1):.3f} |"))
     fig, (a, b) = plt.subplots(1, 2, figsize=(9.6, 3.6), layout="constrained")
-    if model == DIE:
-        a.bar(range(1,7), [100/6]*6, width=.75, color=NAVY)
-        # Align bins to possible values for a single roll and for five rolls.
-        step = {1:1.0, 5:.2, 20:.1, 80:.05}[n]
-        edges = np.arange(1, 6 + step*.5, step) - step/2
-        # For n=20 and 80 the bin width spans several possible lattice points.
-        # Offset by half a lattice step to avoid putting means on a boundary.
-        if n >= 20:
-            edges = np.arange(1, 6.00001, step) - .5/n
-        edges = np.append(edges, edges[-1] + step)
-        counts = np.histogram(means, bins=edges)[0]
-        assert counts.sum() == repeats
-        b.bar(edges[:-1]+step/2, counts*100/repeats, width=step*.88, color=TEAL)
-        _finish(a, "Population", "One die roll", "Probability (%)", (.5,6.5), range(1,7), mu)
-        _finish(b, f"Sample means  |  n = {n}", "Mean of rolls", "Means per bin (%)",
-                (.5,6.5), range(1,7), mu)
-        print("Each face has probability 1/6. The right plot uses bins of width "
-              f"{step:g}. Compare horizontal spread.")
-    else:
+    if model == QUIZ:
+        a.bar([2,4,6,8], [25]*4, width=.65, color=NAVY)
+        vals, counts = np.unique(means, return_counts=True)
+        b.bar(vals, 100*counts/repeats, width=min(.65, 1.65/n), color=TEAL)
+        lim, ticks, label = (1.5,8.5), range(2,9), "score (points)"
+        note = "Each score has probability 25%. Each bar on the right represents one possible mean."
+    elif model == WAIT:
         edges = np.arange(0, 40.01, .5)
         a.bar(edges[:-1], -100*np.diff(np.exp(-edges/10)), width=.5, align="edge",
               color=NAVY, edgecolor="white", linewidth=.35)
         _wait_hist(b, means)
-        _finish(a, "Population", "One wait (minutes)", "Probability per bin (%)",
-                (0,40), range(0,41,10), mu)
-        _finish(b, f"Sample means  |  n = {n}", "Mean wait (minutes)", "Means per bin (%)",
-                (0,40), range(0,41,10), mu)
-    print(f"Dashed lines mark the population mean ({mu:g}). Vertical scales may differ.")
+        lim, ticks, label = (0,40), range(0,41,10), "wait (minutes)"
+        note = "Both graphs show 0 to 40 minutes. Calculations include all values, even those above 40 minutes."
+    else:
+        edges = np.linspace(-4,4,161)
+        def cdf(x):
+            if model == NORMAL:
+                return .5 + .5*math.erf(x/math.sqrt(2))
+            return .5 + .25*sum(math.erf((x-m)/(.28*math.sqrt(2))) for m in (-.96,.96))
+        a.bar(edges[:-1], 100*np.diff([cdf(x) for x in edges]), width=.05, align="edge", color=NAVY)
+        b.bar(edges[:-1], 100*np.histogram(means, edges)[0]/repeats, width=.05, align="edge", color=TEAL)
+        lim, ticks, label = (-4,4), range(-4,5,2), "value"
+        note = "Both graphs show −4 to 4. Calculations include all values."
+    _finish(a, model + "  |  Population", "One "+label, "Probability per bin (%)", lim, ticks, mu)
+    _finish(b, f"Sample means  |  n = {n}", "Mean "+label, "Means per bin (%)", lim, ticks, mu)
     display(fig)
     plt.close(fig)
-    if model == WAIT:
-        display(Markdown(
-            "*Both graphs show 0 to 40 minutes for comparison. "
-            "The calculations include all values, even those above 40 minutes.*"
-        ))
+    display(Markdown(f"*Dashed lines mark the population mean ({mu:g}). Vertical scales may differ. {note}*"))
 
 
 def explore():
@@ -122,8 +124,8 @@ def explore():
         show_run()
         return
     common = dict(style={"description_width":"105px"}, layout=w.Layout(width="330px", max_width="100%"))
-    pop = w.Dropdown(description="Population", options=[DIE, WAIT], value=DIE, **common)
-    size = w.Dropdown(description="Sample size n", options=SIZES, value=5, **common)
+    pop = w.Dropdown(description="Population", options=MODELS, value=QUIZ, **common)
+    size = w.Dropdown(description="Sample size n", options=SIZES, value=2, **common)
     reps = w.Dropdown(description="Repetitions B", options=[100,1000,10000], value=10000, **common)
     rerun = w.Button(description="Draw again", icon="refresh", tooltip="Use a fresh random seed")
     out = w.Output()
@@ -144,36 +146,24 @@ def explore():
     update()
 
 
-def results():
-    rows=[]
-    for model in (DIE, WAIT):
-        for n in SIZES:
-            for repeats in ((100, 10000) if n == 5 else (10000,)):
-                means = draw(model, n, repeats)[1]
-                lo, med, hi = np.percentile(means,[10,50,90])
-                rows.append((model,n,repeats,means.mean(),means.std(ddof=1),
-                             parameters(model)[1]/math.sqrt(n),lo,med,hi))
-    return rows
-
 
 def comparison_text():
-    lines = []
-    rows = results()
-    for model in (DIE, WAIT):
-        lines.extend([f"### {model}", "",
-                      "| n | B | Mean of means | SD of means | True SE | P10 | Median | P90 |",
-                      "|---:|---:|---:|---:|---:|---:|---:|---:|"])
-        for m,n,r,avg,sd,se,lo,med,hi in rows:
-            if m == model:
-                lines.append(f"| {n} | {r:,} | {avg:.3f} | {sd:.3f} | {se:.3f} | {lo:.2f} | {med:.2f} | {hi:.2f} |")
-        lines.append("")
-    return "\n".join(lines)
+    lines = ["| Population | n | B | Simulated mean | Simulated SD | Theoretical SD | P10 | Median | P90 |",
+             "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    for model in MODELS:
+        for n in (SIZES if model == WAIT else (1,2,5,30)):
+            for r in ((100,1000,10000) if model == WAIT and n == 5 else (10000,)):
+                means = draw(model, n, r)[1]
+                lo, med, hi = np.percentile(means, [10,50,90])
+                se = parameters(model)[1]/math.sqrt(n)
+                lines.append(f"| {model} | {n} | {r:,} | {means.mean():.3f} | {means.std(ddof=1):.3f} | {se:.3f} | {lo:.2f} | {med:.2f} | {hi:.2f} |")
+    return chr(10).join(lines)
 
 
 def compare():
     display(Markdown(comparison_text()))
     fig, axes = plt.subplots(2, 2, figsize=(9.0, 5.7), layout="constrained", sharey=True)
-    for ax,n in zip(axes.flat,SIZES):
+    for ax,n in zip(axes.flat,COMPARE):
         means=draw(WAIT, n)[1]
         _wait_hist(ax, means)
         _finish(ax, f"n = {n}    |    SE = {10/math.sqrt(n):.2f} min",

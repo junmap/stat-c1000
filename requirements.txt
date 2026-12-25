@@ -1,0 +1,6 @@
+# The JupyterHub environment provides Python and a Jupyter kernel.
+# Dependencies for the Shasta version. The tables work without ipywidgets.
+numpy>=1.21
+matplotlib>=3.6
+ipython>=7
+ipywidgets>=8

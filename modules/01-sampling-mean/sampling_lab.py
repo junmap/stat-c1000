@@ -120,7 +120,7 @@ def explore():
     try:
         import ipywidgets as w
     except ImportError:
-        print("Controls unavailable. Use the comparisons in the next section.")
+        print("Controls unavailable. Contact your instructor.")
         show_run()
         return
     common = dict(style={"description_width":"105px"}, layout=w.Layout(width="330px", max_width="100%"))
@@ -147,36 +147,74 @@ def explore():
 
 
 
-def comparison_text():
-    lines = ["| Population | n | B | Simulated mean | Simulated SD | Theoretical SD | P10 | Median | P90 |",
-             "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
-    for model in MODELS:
-        for n in (SIZES if model == WAIT else (1,2,5,30)):
-            for r in ((100,1000,10000) if model == WAIT and n == 5 else (10000,)):
-                means = draw(model, n, r)[1]
-                lo, med, hi = np.percentile(means, [10,50,90])
-                se = parameters(model)[1]/math.sqrt(n)
-                lines.append(f"| {model} | {n} | {r:,} | {means.mean():.3f} | {means.std(ddof=1):.3f} | {se:.3f} | {lo:.2f} | {med:.2f} | {hi:.2f} |")
-    return chr(10).join(lines)
+
+LAB_VERSION = "2.1"
+REPS = (100, 1000, 10000)
 
 
-def compare():
-    display(Markdown(comparison_text()))
-    fig, axes = plt.subplots(2, 2, figsize=(9.0, 5.7), layout="constrained", sharey=True)
-    for ax,n in zip(axes.flat,COMPARE):
-        means=draw(WAIT, n)[1]
-        _wait_hist(ax, means)
-        _finish(ax, f"n = {n}    |    SE = {10/math.sqrt(n):.2f} min",
-                "Mean wait (minutes)", "Means per bin (%)", (0,40), range(0,41,10), 10)
-    highest = max(bar.get_height() for ax in axes.flat for bar in ax.patches)
-    axes[0, 0].set_ylim(0, math.ceil(highest * 1.08))
-    fig.suptitle("Mean wait across 10,000 samples of each size", weight="bold", color=NAVY)
+def experiment_rows(change, seed=2027):
+    """Each B comparison uses prefixes of the same run of 10,000 means."""
+    if change == "B":
+        means = draw(WAIT, 5, 10000, seed)[1]
+        return [(5, b, means[:b]) for b in REPS]
+    if change == "n":
+        return [(n, 10000, draw(WAIT, n, 10000, seed)[1]) for n in COMPARE]
+    raise ValueError("Choose B or n")
+
+
+def table(rows, change, accessible=False):
+    extra = " P10 | Median | P90 |" if accessible else ""
+    lines = [f"| {change} | Simulated mean | Theoretical mean | Simulated SD | Theoretical SD |" + extra,
+             "|---:|---:|---:|---:|---:|" + ("---:|"*3 if accessible else "")]
+    for n,b,x in rows:
+        label = f"{b:,}" if change == "B" else str(n)
+        line = f"| {label} | {x.mean():.3f} | 10.000 | {x.std(ddof=1):.3f} | {10/math.sqrt(n):.3f} |"
+        if accessible:
+            line += "".join(f" {v:.2f} |" for v in np.percentile(x, [10,50,90]))
+        lines.append(line)
+    return "\n".join(lines)
+
+
+def comparison(change, seed=2027):
+    rows = experiment_rows(change, seed)
+    display(Markdown(table(rows, change)))
+    vary_b = change == "B"
+    shape = (1,3) if vary_b else (2,2)
+    fig, axes = plt.subplots(*shape, figsize=(10,3.2 if vary_b else 5.7),
+                             layout="constrained", sharey=True)
+    for ax,(n,b,x) in zip(axes.flat, rows):
+        _wait_hist(ax,x)
+        label = f"B = {b:,}" if vary_b else f"n = {n}"
+        _finish(ax, label, "Mean wait (minutes)", "Means per bin (%)",
+                (0,40), range(0,41,10), 10)
+    axes.flat[0].set_ylim(0,max(bar.get_height() for ax in axes.flat for bar in ax.patches)*1.1)
+    fig.suptitle("Waiting times  |  "+("5 visitors per sample" if vary_b else "10,000 samples per panel"),
+                 color=NAVY,weight="bold")
     display(fig)
     plt.close(fig)
-    print("All four plots use the same scales. Each bar covers half a minute.")
-    print("The dashed line marks 10 minutes. Values above 40 are included in the tables.")
-    print("The distribution starts with a long right tail. As n grows, the means")
-    print("cluster more tightly around 10 and their distribution becomes more symmetric.")
+    display(Markdown("*Within this experiment the axes match. Each bar spans half a minute. "
+                     "The dashed line marks 10 minutes. All waits count, including those beyond the plot.*"))
+
+
+def experiment(change):
+    try:
+        import ipywidgets as w
+    except ImportError:
+        comparison(change)
+        return
+    button = w.Button(description="Draw again",icon="refresh",tooltip="Repeat all panels with fresh samples")
+    out = w.Output()
+    seed = 2027
+    def update(event=None):
+        nonlocal seed
+        if event is not None:
+            seed += 1
+        with out:
+            out.clear_output(wait=True)
+            comparison(change, seed)
+    button.on_click(update)
+    display(button, out)
+    update()
 
 
 def check():

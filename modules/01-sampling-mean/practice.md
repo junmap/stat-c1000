@@ -14,7 +14,9 @@ In about 25 minutes, you’ll build a sampling distribution, investigate what ch
 
 ## 2. Build the distribution by hand
 
-Return to **Example 6-3-4** on pages 8–9. Four students scored 2, 4, 6 and 8 points. Select a student at random, record the score, replace the name and draw again. Each student is equally likely on each draw.
+Return to **Example 6-3-4**. Four students scored 2, 4, 6 and 8 points on an eight-point quiz.
+
+Take a **random sample of size $n=2$ with replacement**. Draw one name, record the score, then return the name before drawing again. Each student has the same chance on each draw. You can get the same score twice.
 
 One ordered pair, $(2,8)$, gives one sample mean, $\bar x=(2+8)/2=5$. Does $(8,2)$ give a different sample? A different mean?
 
@@ -58,46 +60,94 @@ Each simulated sample contains $n$ independent draws. We repeat the process $B$ 
 | Normal | A value from a symmetric bell-shaped distribution | 0 | 1 |
 | Bimodal | A value from a distribution with two peaks | 0 | 1 |
 
-Use the table in Section 4. For quiz scores at $n=2$, compare the simulated mean and SD with the exact values. For the normal and bimodal populations, compare the SDs at $n=1,5,30$. At $n=1$ the means have the original population shape. The normal model remains bell-shaped for every size. The two peaks of the bimodal model give way to a roughly bell-shaped distribution of means as $n$ grows. Can the SD alone tell you which population has two peaks?
+Read the results below for 10,000 samples per row. For quiz scores, compare the simulated values at $n=2$ with the exact values. As $n$ rises from 1 to 2 to 30, the shape changes from uniform to triangular to roughly bell-shaped. Normal sample means remain normal for every sample size. The bimodal population has two peaks that give way to one central mound in the distribution of means. Can two populations with different shapes have the same mean and SD?
+
+| Population | n | Simulated mean | Simulated SD |
+|---|---:|---:|---:|
+| Quiz scores | 1 | 5.010 | 2.221 |
+| Quiz scores | 2 | 5.003 | 1.557 |
+| Quiz scores | 5 | 5.001 | 1.002 |
+| Quiz scores | 10 | 4.996 | 0.703 |
+| Quiz scores | 30 | 4.998 | 0.407 |
+| Normal | 1 | 0.011 | 1.004 |
+| Normal | 2 | 0.012 | 0.713 |
+| Normal | 5 | 0.010 | 0.452 |
+| Normal | 10 | 0.004 | 0.318 |
+| Normal | 30 | -0.001 | 0.183 |
+| Bimodal | 1 | 0.012 | 0.999 |
+| Bimodal | 2 | 0.002 | 0.704 |
+| Bimodal | 5 | 0.003 | 0.446 |
+| Bimodal | 10 | -0.001 | 0.314 |
+| Bimodal | 30 | 0.001 | 0.181 |
 
 ## 4. Change one thing at a time
 
-Use **Waiting times** for both experiments.
+At the help desk, individual waits have a long right tail. The population mean and standard deviation are both 10 minutes. Each table below summarizes **sample means**, in minutes.
 
-**A · Change the number of repetitions.** Keep $n=5$. Try $B=100$, $1{,}000$ and $10{,}000$. Record the simulated SD and theoretical SD each time. Which changes? Why might the simulated SD occasionally move farther from the theoretical value?
+### A. Change the number of repetitions B
 
-**B · Change the sample size.** Keep $B=10{,}000$. Try $n=1,5,30,80$. Describe the center, spread and shape of the means. Does the population change?
+**Keep $n=5$ visitors per sample.** Each sample produces one average. Look at the first 100 averages, then the first 1,000, then all 10,000 from the same simulation.
 
-**Fixed results.** Each row summarizes sample means from one reproducible run. P10 and P90 are the 10th and 90th percentiles. For waiting times, compare the distance from P10 to the median with the distance from the median to P90 at $n=1$ and $80$. What happens to the right tail?
+**Predict.** Will increasing $B$ make the averages cluster more tightly around 10, or will it help us see their distribution more clearly?
 
-| Population | n | B | Simulated mean | Simulated SD | Theoretical SD | P10 | Median | P90 |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Quiz scores | 1 | 10,000 | 5.010 | 2.221 | 2.236 | 2.00 | 6.00 | 8.00 |
-| Quiz scores | 2 | 10,000 | 5.003 | 1.557 | 1.581 | 3.00 | 5.00 | 7.00 |
-| Quiz scores | 5 | 10,000 | 5.001 | 1.002 | 1.000 | 3.60 | 5.20 | 6.40 |
-| Quiz scores | 30 | 10,000 | 4.998 | 0.407 | 0.408 | 4.47 | 5.00 | 5.53 |
-| Waiting times | 1 | 10,000 | 10.159 | 10.167 | 10.000 | 1.08 | 6.98 | 23.61 |
-| Waiting times | 2 | 10,000 | 10.021 | 7.062 | 7.071 | 2.67 | 8.40 | 19.32 |
-| Waiting times | 5 | 100 | 9.707 | 4.362 | 4.472 | 5.06 | 8.60 | 15.78 |
-| Waiting times | 5 | 1,000 | 10.205 | 4.450 | 4.472 | 5.06 | 9.64 | 16.38 |
-| Waiting times | 5 | 10,000 | 10.009 | 4.446 | 4.472 | 4.90 | 9.36 | 15.99 |
-| Waiting times | 10 | 10,000 | 10.000 | 3.104 | 3.162 | 6.30 | 9.66 | 14.13 |
-| Waiting times | 20 | 10,000 | 10.004 | 2.211 | 2.236 | 7.28 | 9.87 | 12.91 |
-| Waiting times | 30 | 10,000 | 9.989 | 1.812 | 1.826 | 7.73 | 9.88 | 12.35 |
-| Waiting times | 50 | 10,000 | 9.995 | 1.413 | 1.414 | 8.23 | 9.94 | 11.83 |
-| Waiting times | 80 | 10,000 | 9.996 | 1.113 | 1.118 | 8.60 | 9.96 | 11.44 |
-| Normal | 1 | 10,000 | 0.011 | 1.004 | 1.000 | -1.27 | -0.00 | 1.31 |
-| Normal | 2 | 10,000 | 0.012 | 0.713 | 0.707 | -0.90 | 0.01 | 0.92 |
-| Normal | 5 | 10,000 | 0.010 | 0.452 | 0.447 | -0.57 | 0.01 | 0.60 |
-| Normal | 30 | 10,000 | -0.001 | 0.183 | 0.183 | -0.23 | -0.00 | 0.24 |
-| Bimodal | 1 | 10,000 | 0.012 | 0.999 | 1.000 | -1.19 | 0.32 | 1.19 |
-| Bimodal | 2 | 10,000 | 0.002 | 0.704 | 0.707 | -1.01 | 0.00 | 1.01 |
-| Bimodal | 5 | 10,000 | 0.003 | 0.446 | 0.447 | -0.59 | 0.00 | 0.60 |
-| Bimodal | 30 | 10,000 | 0.001 | 0.181 | 0.183 | -0.23 | 0.00 | 0.24 |
+P10, the median and P90 mark the 10th, 50th and 90th percentiles of the sample means. The middle 80% lies approximately between P10 and P90. Compare the gaps on each side of the median to assess symmetry.
+
+**Run 1**
+
+| B | Simulated mean | Theoretical mean | Simulated SD | Theoretical SD | P10 | Median | P90 |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 100 | 9.707 | 10.000 | 4.362 | 4.472 | 5.06 | 8.60 | 15.78 |
+| 1,000 | 10.205 | 10.000 | 4.450 | 4.472 | 5.06 | 9.64 | 16.38 |
+| 10,000 | 10.009 | 10.000 | 4.446 | 4.472 | 4.90 | 9.36 | 15.99 |
+
+**Run 2**
+
+| B | Simulated mean | Theoretical mean | Simulated SD | Theoretical SD | P10 | Median | P90 |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 100 | 10.553 | 10.000 | 4.705 | 4.472 | 4.18 | 10.39 | 17.22 |
+| 1,000 | 9.792 | 10.000 | 4.369 | 4.472 | 4.60 | 9.22 | 15.74 |
+| 10,000 | 10.069 | 10.000 | 4.462 | 4.472 | 4.91 | 9.49 | 16.13 |
+
+Compare the two runs at each B. Which simulated mean and SD change most between runs? Which theoretical values stay fixed? At 10,000 repetitions, which side of the median has the longer gap?
+
+### B. Change the sample size n
+
+**Keep $B=10{,}000$ samples.** Each panel contains the same number of averages. Each average now uses 1, 5, 30 or 80 visitors.
+
+**Predict.** What will happen to the spread of the averages as each one includes more visitors?
+
+**Run 1**
+
+| n | Simulated mean | Theoretical mean | Simulated SD | Theoretical SD | P10 | Median | P90 |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 10.159 | 10.000 | 10.167 | 10.000 | 1.08 | 6.98 | 23.61 |
+| 5 | 10.009 | 10.000 | 4.446 | 4.472 | 4.90 | 9.36 | 15.99 |
+| 30 | 9.989 | 10.000 | 1.812 | 1.826 | 7.73 | 9.88 | 12.35 |
+| 80 | 9.996 | 10.000 | 1.113 | 1.118 | 8.60 | 9.96 | 11.44 |
+
+**Run 2**
+
+| n | Simulated mean | Theoretical mean | Simulated SD | Theoretical SD | P10 | Median | P90 |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 9.941 | 10.000 | 9.999 | 10.000 | 1.02 | 6.91 | 22.99 |
+| 5 | 10.069 | 10.000 | 4.462 | 4.472 | 4.91 | 9.49 | 16.13 |
+| 30 | 10.008 | 10.000 | 1.827 | 1.826 | 7.76 | 9.89 | 12.41 |
+| 80 | 10.018 | 10.000 | 1.120 | 1.118 | 8.60 | 9.97 | 11.48 |
+
+1. **Center.** Where are the means centered for all four sample sizes?
+2. **Spread.** Compare the theoretical SD at 5 and 80 visitors. By what factor does it shrink?
+3. **Shape.** Compare the right tail at 1, 30 and 80 visitors. Which distribution is becoming more symmetric? What happens to the distribution of individual waits?
+
+Compare P10 to P90 at each sample size. How does this interval change? Check whether the same pattern holds in both runs.
 
 ## 5. Connect the simulation to theory
 
 Assume independent observations from the same population with mean $\mu$ and finite, positive standard deviation $\sigma$. Sampling with replacement from our four quiz scores satisfies these conditions.
+
+**What changed in Section 4?**
+
+- More repetitions ($B$) generally give more stable estimates of the same sampling distribution. Random variation can still move an estimate farther from its target on an individual run.
+- Larger samples ($n$) keep the center fixed and reduce the spread. For waiting times, the distribution of the averages also becomes more nearly bell-shaped. The individual waits remain right-skewed.
 
 **Center.** The mean of the sample means equals the population mean.
 
@@ -133,6 +183,10 @@ Would an average above 15 minutes surprise you more for 5 or 80 visitors? Suppor
 **Exit question.** A classmate says, “If I simulate 10,000 samples of size 5, the sample means must be normally distributed.” How would you respond?
 
 Save your notes and follow your instructor’s directions in Canvas. This activity does not submit your work automatically.
+
+
+
+
 
 ---
 

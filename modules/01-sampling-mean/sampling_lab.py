@@ -103,13 +103,14 @@ def show_run(model=DIE, n=5, repeats=10000, seed=2027):
                 (0,40), range(0,41,10), mu)
         _finish(b, f"Sample means  |  n = {n}", "Mean wait (minutes)", "Means per bin (%)",
                 (0,40), range(0,41,10), mu)
-        print(f"Above 40 min, outside plots: population {100*math.exp(-4):.2f}%, "
-              f"sample means {100*np.mean(means>40):.2f}%. All values enter the summaries.")
-    q = np.percentile(means, [10, 50, 90])
-    print(f"10th, 50th and 90th percentiles of the means: {q[0]:.2f}, {q[1]:.2f}, {q[2]:.2f}.")
     print(f"Dashed lines mark the population mean ({mu:g}). Vertical scales may differ.")
     display(fig)
     plt.close(fig)
+    if model == WAIT:
+        display(Markdown(
+            "*Both graphs show 0 to 40 minutes for comparison. "
+            "The calculations include all values, even those above 40 minutes.*"
+        ))
 
 
 def explore():

@@ -31,19 +31,25 @@ In about 30 minutes, you’ll build a sampling distribution, investigate what ch
 
 Before we address the Starbucks question, let’s explore a simpler example to understand how a sampling distribution is formed.
 
-Waiting times can take infinitely many possible values, so we can’t list every possible sample. With just four quiz scores, however, we can list every possible sample of size two and calculate its mean.
+Waiting times can take infinitely many possible values, making it impossible to list every possible sample. Instead, consider a small population of four quiz scores.
 
-This will help us understand what the computer is doing when we simulate thousands of samples later in this module.
+Four students scored 2, 4, 6, and 8 points on an eight-point quiz. Suppose we randomly select two scores from this population **with replacement**. This means that after selecting the first score, we return it to the population before selecting the second score.
 
-Four students scored 2, 4, 6, and 8 points on an eight-point quiz.
+Each score is equally likely to be selected on each draw, and the same score may be selected twice.
 
-Consider all possible random samples of size $n=2$ drawn **with replacement** from this population of four quiz scores.
+With only four possible scores, we can list all $4^2=16$ equally likely ordered samples of size $n=2$ and calculate their sample means.
 
-Each score is equally likely to be selected on each draw. Because sampling is performed with replacement, the same score may be selected twice.
+For example, the ordered pair $(2,8)$ gives a sample mean of
 
-One ordered pair, $(2,8)$, gives one sample mean, $\bar x=(2+8)/2=5$. Does $(8,2)$ give a different sample? A different mean?
+$$
+\bar{x}=\frac{2+8}{2}=5.
+$$
 
-**Before checking**, list all pairs that give a mean of 5. What fraction of the $4^2=16$ equally likely pairs do they represent?
+Would $(8,2)$ give a different sample? A different sample mean?
+
+**Before checking**, list all ordered pairs that give a sample mean of 5. What fraction of the 16 equally likely ordered samples do they represent?
+
+Understanding how these sample means form a sampling distribution will help us see what the computer is doing when we simulate thousands of samples later in this module.
 
 **All 16 sample means** · Rows give the first score and columns give the second.
 

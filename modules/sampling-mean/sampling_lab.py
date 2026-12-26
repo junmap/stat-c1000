@@ -170,7 +170,7 @@ def explore():
 
 
 LAB_VERSION = "2.2"  # Notebook compatibility
-PATCH_VERSION = "2.2.3"
+PATCH_VERSION = "2.2.4"
 REPS = (100, 1000, 10000)
 
 
@@ -209,6 +209,9 @@ def _comparison_outputs(change, seed):
         label = f"B = {b:,}" if vary_b else f"n = {n}"
         _finish(ax, label, "Mean gap (minutes)", "Means per bin (%)",
                 (0,40), range(0,41,10), 10)
+        if not vary_b:
+            ax.axvline(15, color="#613991", lw=1.7, zorder=5)
+            ax.set_xticks([0, 10, 15, 20, 30, 40])
     axes.flat[0].set_ylim(0,max(bar.get_height() for ax in axes.flat for bar in ax.patches)*1.1)
     fig.suptitle("Waiting times  |  "+("5 gaps per sample" if vary_b else "10,000 samples per panel"),
                  color=NAVY,weight="bold")
@@ -220,8 +223,9 @@ def comparison(change, seed=2027, *, live=False):
     summary, chart = _comparison_outputs(change, seed)
     handles = [display(obj, display_id=True) if live else display(obj)
                for obj in (summary, chart)]
+    reference = "" if change == "B" else "The solid purple line marks the 15-minute threshold. "
     display(Markdown("*Within this experiment the axes match. Each bar spans half a minute. "
-                     "The dashed line marks 10 minutes. The graphs stop at 40 minutes. Calculations include all values.*"))
+                     f"The dashed line marks the population mean of 10 minutes. {reference}The graphs stop at 40 minutes. Calculations include all values.*"))
     return handles if live else None
 
 
@@ -267,7 +271,7 @@ def experiment(change):
 
 
 def check():
-    display(Markdown(r"""### Check your reasoning
+    display(Markdown(r"""### Check Your Reasoning
 
 **1. How many sample means and individual waits are generated?**
 
@@ -291,7 +295,7 @@ Quadrupling $n$ doubles $\sqrt{n}$, so the standard error is cut in half. Increa
 
 
 def starbucks_solution():
-    display(Markdown(r"""### Check your reasoning
+    display(Markdown(r"""### Check Your Reasoning
 
 **1. Interpretation. Which result is more surprising?**
 
@@ -332,7 +336,9 @@ $$
 
 In both cases, 15 minutes is 5 minutes above the population mean. That difference puts Student A’s average **1.12 standard errors** above the mean and Student B’s average **4.47 standard errors** above it.
 
-Under the assumed model, an average of 15 minutes is much more unusual for Student B. The original result above 15 minutes provides stronger evidence that arrivals may have slowed for Student B’s observation periods.
+Under the assumed model, an average of 15 minutes is much more unusual for Student B. Student B’s report of an average above 15 minutes gives stronger evidence that arrivals may have slowed.
+
+In the first run of Section 4B, none of the 10,000 averages for $n=80$ exceeded 15 minutes. A result can be rare enough to be missing from a simulation and still be possible.
 
 A z-score measures distance in standard errors. For $n=5$, the sampling distribution is still right-skewed, so a standard normal table would give an unreliable estimate of the tail probability.
 

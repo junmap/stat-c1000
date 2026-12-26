@@ -4,9 +4,11 @@
 
 *The Sampling Distribution of the Sample Mean and the Central Limit Theorem*
 
-## 1. Predict before you calculate
+**Estimated time** · 30–45 minutes
 
-### How busy is the Starbucks in our library?
+## 1. Predict Before You Calculate
+
+### How Busy Is the Starbucks in Our Library?
 
 The Starbucks in the Shasta College Library is a popular gathering place for students. Imagine you’re studying nearby for your statistics exam. Two customers arrive just seconds apart. Then more than 30 minutes pass before anyone else shows up.
 
@@ -23,7 +25,14 @@ Both students report an average time between arrivals of **more than 15 minutes*
 
 Record your prediction and one reason before examining the results.
 
-In about 30 minutes, you’ll build a sampling distribution, investigate what changes its center, spread and shape, and use the results to revisit your prediction.
+### What Will You Learn?
+
+By the end of this activity, you’ll be able to
+
+- Explain how repeated samples produce a sampling distribution.
+- Describe how sample size affects the center, spread, and shape of the distribution of sample means.
+- Distinguish between taking larger samples and drawing more samples.
+- Use the Central Limit Theorem and standard errors to interpret the Starbucks results.
 
 **Text activity.** Use the fixed results below. Record your responses on paper or in a document.
 
@@ -73,6 +82,16 @@ Understanding how these sample means form a sampling distribution will help us s
 | 8 | 1 | 6.25% |
 
 Mean of all 16 means = **5** · Standard deviation = **1.581** points.
+
+**Why do different samples give the same mean?**
+
+The ordered samples $(2,8)$ and $(8,2)$ differ because the scores appear in a different order. Their sum is the same, so both means equal 5.
+
+Four ordered pairs give a mean of 5. They are $(2,8)$, $(4,6)$, $(6,4)$, and $(8,2)$. Each of the 16 ordered pairs is equally likely, so
+
+$$
+P(\bar X=5)=\frac{4}{16}=0.25.
+$$
 
 The **sampling distribution of the sample mean** gives the possible sample means and their probabilities for a fixed sample size $n$. We just found the exact distribution for $n=2$.
 
@@ -147,7 +166,9 @@ The bell shape persists at every sample size. The distribution narrows as each a
 
 #### Bimodal
 
-At $n=1$, there are two peaks. At $n=2$, a central peak appears between two smaller ones. By $n=30$, the means form a single central mound.
+**Something to try.** Compare $n=1$, 5, 30 and 80 with $B=10{,}000$. What happens to the two peaks in the distribution of sample means? Does the original population change?
+
+At $n=1$, there are two peaks. At $n=2$, a central peak appears between two smaller ones. By $n=30$, the means form a single central mound. At $n=80$, that mound is narrower. The original population still has two peaks.
 
 | n | Simulated mean | Theoretical mean | Simulated SD | Theoretical SD |
 |---:|---:|---:|---:|---:|
@@ -156,6 +177,7 @@ At $n=1$, there are two peaks. At $n=2$, a central peak appears between two smal
 | 5 | 0.003 | 0.000 | 0.446 | 0.447 |
 | 10 | -0.001 | 0.000 | 0.314 | 0.316 |
 | 30 | 0.001 | 0.000 | 0.181 | 0.183 |
+| 80 | 0.000 | 0.000 | 0.112 | 0.112 |
 
 ### 3B. Watch the Sampling Distribution Develop
 
@@ -184,9 +206,11 @@ The five samples contain ten observations and contribute five means. Which mean 
 
 **Explore freely.** Return to the four tables in 3A. Compare one observation per sample with 5 or 30. How would the bottom graph change? The top graph still describes the same population.
 
+**Key idea.** Each sample contributes one mean to the bottom graph. As more means accumulate, the graph gives us a clearer picture of the sampling distribution.
+
 ## 4. Change One Thing at a Time
 
-### Modeling customer arrivals at Starbucks
+### Modeling Customer Arrivals at Starbucks
 
 Return to the library. Start a timer when a customer or group arrives and stop it at the next arrival. That gap is one observation. Five gaps in a row require six arrivals. Only measure gaps within an observation session, so an overnight break never counts as a wait.
 
@@ -260,11 +284,14 @@ Why does increasing the number of repetitions generally give us a more accurate 
 | 30 | 10.008 | 10.000 | 1.827 | 1.826 | 7.76 | 9.89 | 12.41 |
 | 80 | 10.018 | 10.000 | 1.120 | 1.118 | 8.60 | 9.97 | 11.48 |
 
+**Reading the graphs in words.** The dashed line marks the population mean of 10 minutes. The solid line marks the 15-minute threshold. In Run 1, the counts of sample means above 15 minutes out of 10,000 were 2,291 for $n=1$, 1,325 for $n=5$, 71 for $n=30$, and 0 for $n=80$.
+
 **Observe**
 
 1. **Center.** Where are the means centered for all four sample sizes?
 2. **Spread.** Compare the theoretical SD at 5 and 80 waiting times. By what factor does it shrink?
 3. **Shape.** Compare the right tail at 1, 30 and 80 waiting times. Which distribution is becoming more symmetric? What happens to the distribution of individual waits?
+4. **Back to Starbucks.** Use the counts above to compare the proportion of sample means above 15 minutes as $n$ increases.
 
 **Explore**
 
@@ -274,7 +301,7 @@ Compare Run 1 and Run 2 at each sample size. Use the interval from P10 to P90 to
 
 Why does the sampling distribution of the sample mean have less variability when $n=80$ than when $n=5$, even though both simulations use 10,000 repetitions?
 
-## 5. Connect the simulation to theory
+## 5. Connect the Simulation to Theory
 
 Assume independent observations from the same population with mean $\mu$ and finite, positive standard deviation $\sigma$. Sampling with replacement from our four quiz scores satisfies these conditions.
 
@@ -302,6 +329,15 @@ Here $N(\mu,\sigma/\sqrt{n})$ lists the mean first and the standard deviation se
 
 $$\bar X\ \overset{\text{approx.}}{\sim}\ N\!\left(\mu,\frac{\sigma}{\sqrt{n}}\right)$$
 
+### What Changes as Sample Size Increases?
+
+| Property | Effect of increasing $n$ |
+|---|---|
+| Center of the sample means | Stays at $\mu$ |
+| Spread of the sample means | The standard error decreases as $\sigma/\sqrt{n}$ |
+| Shape of the sampling distribution | Becomes more nearly normal, or stays normal if the population is normal |
+| Original population | Stays the same |
+
 **Check yourself before reading the explanation**
 
 1. If $B=10{,}000$ and $n=20$, how many sample means and individual waits are generated?
@@ -311,7 +347,7 @@ $$\bar X\ \overset{\text{approx.}}{\sim}\ N\!\left(\mu,\frac{\sigma}{\sqrt{n}}\r
 <details>
 <summary>Show the explanation</summary>
 
-### Check your reasoning
+### Check Your Reasoning
 
 **1. How many sample means and individual waits are generated?**
 
@@ -350,7 +386,7 @@ Suppose the population mean and standard deviation are both 10 minutes. Revisit 
 
 2. **Spread.** How does the standard error change when the sample size increases from 5 to 80? Support your answer with a numerical comparison.
 
-3. **Standardization.** For this calculation, suppose both students obtained a sample mean of **exactly 15 minutes**. Calculate the z-score for each sample mean. What do these z-scores tell you about how unusual each result is?
+3. **Standardization.** Using 15 minutes as a common reference point, calculate the z-score for $\bar{x}=15$ for each sample size. What do these z-scores tell you about how unusual an average of 15 minutes would be for each student?
 
 4. **Shape.** How does the shape of the sampling distribution change as the sample size increases? What happens to the distribution of individual waiting times?
 
@@ -359,7 +395,7 @@ Suppose the population mean and standard deviation are both 10 minutes. Revisit 
 <details>
 <summary>Show the explanation</summary>
 
-### Check your reasoning
+### Check Your Reasoning
 
 **1. Interpretation. Which result is more surprising?**
 
@@ -400,7 +436,9 @@ $$
 
 In both cases, 15 minutes is 5 minutes above the population mean. That difference puts Student A’s average **1.12 standard errors** above the mean and Student B’s average **4.47 standard errors** above it.
 
-Under the assumed model, an average of 15 minutes is much more unusual for Student B. The original result above 15 minutes provides stronger evidence that arrivals may have slowed for Student B’s observation periods.
+Under the assumed model, an average of 15 minutes is much more unusual for Student B. Student B’s report of an average above 15 minutes gives stronger evidence that arrivals may have slowed.
+
+In the first run of Section 4B, none of the 10,000 averages for $n=80$ exceeded 15 minutes. A result can be rare enough to be missing from a simulation and still be possible.
 
 A z-score measures distance in standard errors. For $n=5$, the sampling distribution is still right-skewed, so a standard normal table would give an unreliable estimate of the tail probability.
 
@@ -410,7 +448,7 @@ For $n=5$, the sample means still have a noticeable right tail. For $n=80$, the 
 
 </details>
 
-### Exit question
+### Exit Question
 
 A classmate says, “If I simulate 10,000 samples of size 5, the sample means must be normally distributed.” How would you respond? Use the Starbucks example to explain the different roles of $B$ and $n$.
 
@@ -438,4 +476,4 @@ This module builds on [El Camino College’s Sampling Distributions & Central Li
 
 Original materials © 2025 Berkeley Data Science Modules. [BSD 3-Clause license and notice](LICENSE-el-camino.txt).
 
-*STAT C1000 · Version 2.2.3 · Spring 2027*
+*STAT C1000 · Version 2.2.4 · Spring 2027*

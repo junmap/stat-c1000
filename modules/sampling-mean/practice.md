@@ -78,9 +78,13 @@ The **sampling distribution of the sample mean** gives the possible sample means
 
 For $n=30$, there are $4^{30}$ ordered samples. How could we learn about their means without listing every sample?
 
-## 3. Explore Different Populations
+### 3. Explore Different Populations
 
-In the previous section, we constructed a sampling distribution by hand from a small population. Now we’ll use computer simulations to explore a broader question.
+In the previous section, we constructed a sampling distribution by hand from a small population. However, as the sample size increases, listing every possible sample quickly becomes impractical.
+
+By repeatedly drawing random samples and calculating their means, we can use computer simulations to approximate the sampling distribution without having to examine every possible sample.
+
+We’ll also use simulations to explore a broader question.
 
 **How does the shape of a population affect the distribution of sample means?**
 

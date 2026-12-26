@@ -2,7 +2,8 @@
 import math
 import numpy as np
 import matplotlib.pyplot as plt
-from IPython.display import display, Markdown
+from io import BytesIO
+from IPython.display import display, Markdown, Image
 
 NAVY, TEAL, RED = "#17334E", "#08776B", "#AC401C"
 QUIZ, WAIT, NORMAL, BIMODAL = MODELS = ("Quiz scores", "Waiting times", "Normal", "Bimodal")
@@ -45,6 +46,18 @@ def quiz():
         lines.append(f"| {m:g} | {count} | {count/16:.2%} |")
     lines += ["", f"Mean of all 16 means = **{grid.mean():g}** · Standard deviation = **{grid.std():.3f}** points."]
     display(Markdown(chr(10).join(lines)))
+
+
+def _display_png(fig):
+    """Render before closing so a live Matplotlib canvas is never required."""
+    try:
+        with BytesIO() as buffer:
+            fig.savefig(buffer, format="png", dpi=115, facecolor="white",
+                        transparent=False, bbox_inches="tight")
+            payload = buffer.getvalue()
+        display(Image(data=payload, format="png", width=round(95*fig.get_figwidth())))
+    finally:
+        plt.close(fig)
 
 
 def _finish(ax, title, xlabel, ylabel, lim, ticks, mu):
@@ -110,8 +123,7 @@ def show_run(model=QUIZ, n=2, repeats=10000, seed=2027):
         note = "Both graphs show −4 to 4. Calculations include all values."
     _finish(a, model + "  |  Population", "One "+label, "Probability per bin (%)", lim, ticks, mu)
     _finish(b, f"Sample means  |  n = {n}", "Mean "+label, "Means per bin (%)", lim, ticks, mu)
-    display(fig)
-    plt.close(fig)
+    _display_png(fig)
     display(Markdown(f"*Dashed lines mark the population mean ({mu:g}). Vertical scales may differ. {note}*"))
 
 
@@ -148,7 +160,8 @@ def explore():
 
 
 
-LAB_VERSION = "2.1"
+LAB_VERSION = "2.1"  # Notebook compatibility
+PATCH_VERSION = "2.1.1"
 REPS = (100, 1000, 10000)
 
 
@@ -190,8 +203,7 @@ def comparison(change, seed=2027):
     axes.flat[0].set_ylim(0,max(bar.get_height() for ax in axes.flat for bar in ax.patches)*1.1)
     fig.suptitle("Waiting times  |  "+("5 visitors per sample" if vary_b else "10,000 samples per panel"),
                  color=NAVY,weight="bold")
-    display(fig)
-    plt.close(fig)
+    _display_png(fig)
     display(Markdown("*Within this experiment the axes match. Each bar spans half a minute. "
                      "The dashed line marks 10 minutes. All waits count, including those beyond the plot.*"))
 

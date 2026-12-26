@@ -16,7 +16,7 @@ def parameters(model):
             NORMAL: (0, 1), BIMODAL: (0, 1)}[model]
 
 
-def draw(model, n, repeats=10000, seed=2027):
+def generate(model, n, repeats, seed=None):
     rng = np.random.default_rng(seed)
     shape = (repeats, n)
     if model == QUIZ:
@@ -30,6 +30,11 @@ def draw(model, n, repeats=10000, seed=2027):
         x = rng.choice([-.96, .96], shape) + rng.normal(0, .28, shape)
     else:
         raise ValueError(model)
+    return x
+
+
+def draw(model, n, repeats=10000, seed=2027):
+    x = generate(model, n, repeats, seed)
     return x[0].copy(), x.mean(axis=1)
 
 
@@ -164,8 +169,8 @@ def explore():
 
 
 
-LAB_VERSION = "2.1"  # Notebook compatibility
-PATCH_VERSION = "2.1.4"
+LAB_VERSION = "2.2"  # Notebook compatibility
+PATCH_VERSION = "2.2.0"
 REPS = (100, 1000, 10000)
 
 
@@ -268,3 +273,285 @@ def check():
         "helps estimate the shape more precisely. Increasing the sample size from 5 to 20 "
         "divides the standard error by two, from about 4.47 to 2.24 minutes. "
         "The underlying waits still have a long right tail."))
+
+
+# Section 3B. The live animation uses the same population models as Section 3A.
+from PIL import Image as PILImage, ImageDraw, ImageFont
+from matplotlib.font_manager import findfont, FontProperties
+from functools import lru_cache
+
+
+navy='#11324b'
+ink='#173951'
+muted='#466477'
+blue='#2a6494'
+teal='#00786f'
+orange='#b74416'
+gold='#ffb445'
+white='#ffffff'
+paths=[findfont(FontProperties(family='DejaVu Sans',weight=w)) for w in ('normal','bold')]
+@lru_cache(None)
+def font(size,b):
+    return ImageFont.truetype(paths[int(b)],size)
+
+def bounds(model,rows):
+    if model==QUIZ:return (2,8,1)
+    if model==WAIT:
+        upper=max(40,math.ceil(rows.max(initial=0)/10)*10)
+        step=10 if upper<=80 else 20 if upper<=160 else 40
+        return 0,math.ceil(upper/step)*step,step
+    high=max(4,math.ceil(np.abs(rows).max(initial=0)))
+    return -high,high,1 if high<=4 else 2
+
+def scene(model,rows,phase=1,limits=None):
+    size=rows.shape[1]
+    mu,sd=parameters(model)
+    lo,hi,tick=limits or bounds(model,rows)
+    def X(a):return round(408+(float(a)-lo)*750/(hi-lo))
+    im=PILImage.new('RGB',(1280,800),'#eef4f6')
+    d=ImageDraw.Draw(im)
+    def t(x,y,s,size=20,col=ink,b=False,anchor='lm'):
+        d.text((x,y),str(s),font=font(size,b),fill=col,anchor=anchor)
+    def rect(x,y,x2,y2,c,r=0):
+        d.rounded_rectangle((x,y,x2,y2),radius=r,fill=c)
+    def line(x,y,x2,y2,c='#b6c9d2',w=2):
+        d.line((x,y,x2,y2),fill=c,width=w)
+    def dot(x,y,r,c,txt=None):
+        d.ellipse((x-r,y-r,x+r,y+r),fill=c,outline=white,width=1 if r<5 else 2)
+        if txt is not None:t(x,y-1,txt,17,white,True,'mm')
+    def ease(a):
+        a=max(0,min(a,1))
+        return a*a*(3-2*a)
+    def axis(y):
+        line(365,y,1200,y,muted)
+        for j in range(lo,hi+1,tick):
+            x=X(j)
+            line(x,y,x,y+6,muted)
+            t(x,y+21,j,17,muted,False,'mm')
+    moving=len(rows)>0 and phase<1
+    n=len(rows)-int(moving)
+    vals=rows[-1] if len(rows) else []
+    means=rows[:n].mean(axis=1)
+
+    if model==QUIZ:
+        centers=np.arange(3*size+1)*2/size+2
+        index=lambda v: np.rint((v-2)*size/2).astype(int)
+        width=min(58,750/(3*size))
+    else:
+        groups=min(240,max(60,hi)) if model==WAIT else 80
+        edges=np.linspace(lo,hi,groups+1)
+        centers=(edges[1:]+edges[:-1])/2
+        index=lambda v: np.clip(np.searchsorted(edges,v,side="right")-1,0,groups-1)
+        width=750/groups
+    freq=np.bincount(index(means),minlength=len(centers))
+    latest=rows[-1].mean() if len(rows) else None
+    if moving:freq[index(latest)]+=1
+    ymax=max(4,int(freq.max()))
+    if moving:freq[index(latest)]-=1
+    half=max(1,round(width*.44))
+    rect(0,0,1280,89,navy)
+    t(34,25,'SHASTA COLLEGE     /     STAT C1000',15,'#9cdad2',True)
+    t(33,59,'From observations to averages',31,white,True)
+    t(1243,44,f'{n:,}  sample mean'+('' if n==1 else 's')+' plotted',23,white,True,'rm')
+    for y,h,i,a,cap in [(105,178,'01',model,'POPULATION'),(296,204,'02','One sample','INDEPENDENT DRAWS'),(513,269,'03','Sample means','FREQUENCY')]:
+        rect(18,y,1261,y+h,white,16)
+        t(40,y+28,i+'   /   '+cap,15,teal,True)
+        t(39,y+62,a,26,navy,True)
+    unit=' min' if model==WAIT else ' pts' if model==QUIZ else ''
+    t(40,205,f'Mean   μ = {mu:g}'+unit,19,muted)
+    t(40,238,f'SD   σ = {sd:.3f}'+unit,19,muted)
+    if model==QUIZ:
+        for j in (2,4,6,8):
+            x=X(j)
+            rect(x-54,155,x+54,240,blue,6)
+            t(x,138,'25%',18,blue,True,'mm')
+        def start(v):return 194
+    else:
+        grid=np.linspace(lo,hi,751)
+        if model==NORMAL:pdf=np.exp(-grid**2/2)
+        elif model==WAIT:pdf=np.exp(-grid/10)
+        else:pdf=sum(np.exp(-.5*((grid-u)/.28)**2) for u in [-.96,.96])
+        height=98*pdf/pdf.max()
+        coords=[(408+i,240-int(y)) for i,y in enumerate(height)]
+        d.polygon([(408,240)]+coords+[(1158,240)],fill='#c6e0ef')
+        d.line(coords,fill=blue,width=4)
+        def start(v):return coords[min(750,max(0,X(v)-408))][1]
+        t(1186,129,'Density',16,muted,False,'rm')
+    axis(241)
+    t(40,396,f'n = {size} '+('observation' if size==1 else 'observations'),19,muted)
+    t(40,431,'With replacement' if model==QUIZ else 'One mean per sample',17,muted)
+    axis(458)
+    if len(rows):
+        m=latest
+        if size<=5:
+            parts=[str(int(v)) if model==QUIZ else f'{v:.2f}' if v>=0 else f'({v:.2f})' for v in vals]
+            formula='( '+' + '.join(parts)+' ) ÷ '+str(size)
+        else:formula=f'Sum of {size} values    {vals.sum():.2f}'
+        if phase>=.61:
+            if size>5:formula+=f'    /    {size}'
+            formula+=('   →   ' if size>5 else '    ≈   ' if model!=QUIZ else '    =   ')+f'{m:.2f}'
+        if phase>=.34:t(782,323,formula,20,orange,True,'mm')
+    else:t(782,395,'Where will the first average land?',22,muted,False,'mm')
+    axis(735)
+    top=ymax
+    step=next(v*10**e for e in range(10) for v in (1,2,5) if v*10**e*5>=top)
+    top=((top+step-1)//step)*step
+    dy=171/top
+    for j in range(0,top+1,step):
+        y=735-round(j*dy)
+        if j:line(365,y,1200,y,'#d9e5e9',1)
+        t(355,y,j,15,muted,False,'rm')
+
+    t(782,539,f'Dashed line at μ = {mu:g}   •   Theoretical standard error = {sd/math.sqrt(size):.3f}',17,muted,True,'mm')
+    for k,f in enumerate(freq):
+        x=X(centers[k])
+        if f:
+            d.rectangle((x-half,735-max(1,round(f*dy)),x+half-1,734),fill=teal)
+            if dy>=7:
+                for j in range(1,f):line(x-half,735-round(j*dy),x+half-1,735-round(j*dy),white,1)
+    for y in range(555,735,10):line(X(mu),y,X(mu),y+5,orange,2)
+    t(40,613,'Each average adds',19,muted)
+    t(40,640,'one count to its bar.',19,muted)
+    t(40,693,'Mean of means',17,muted)
+    t(288,693,f'{means.mean():.3f}' if n else '—',19,ink,True,'rm')
+    t(40,727,'SD of means',17,muted)
+    t(288,727,f'{means.std(ddof=1):.3f}' if n>1 else '—',19,ink,True,'rm')
+    if len(rows):
+        # Stack close observations vertically, retaining the exact horizontal position.
+        used=[]
+        for i,v in enumerate(vals):
+            x=X(v)
+            level=0
+            while any(abs(x-x0)<19 and j==level for x0,j in used):level+=1
+            used.append((x,level))
+        gap=min(20,78/max(1,max(j for x,j in used)))
+        radius=max(2,min(9,int(gap/2)))
+        for i,(x,j) in enumerate(used):
+            end=446-j*gap
+            a=ease((phase-.12*i/max(1,size-1))/.21)
+            b=ease((phase-.46)/.15)
+            if phase<.61:
+                y0=start(vals[i])
+                dot(x*(1-b)+X(m)*b,(y0+(end-y0)*a)*(1-b)+390*b,radius,blue)
+            else:dot(x,end,radius,'#6988a0')
+        if phase>=.61:
+            k=index(m)
+            dest=735-(freq[k]+int(moving))*dy
+            c=ease((phase-.70)/.30)
+            if moving:
+                x=X(m)*(1-c)+X(centers[k])*c
+                y=390+(dest-390)*c
+                rect(x-39,y-18,x+39,y+18,orange,17)
+                t(x,y,f'{m:.2f}',17,white,True,'mm')
+            else:
+                x=X(centers[k])
+                line(x-half,dest+1,x+half,dest+1,orange,4)
+    return im
+
+import asyncio
+
+
+def make_frames(B):
+    # Small runs show each sample. Large runs skip intermediate frames only.
+    for k in range(1,min(B,10 if B<=10 else 1)+1):
+        for phase in ([.00,.045,.09,.14,.19,.24,.29,.34,.4,.46,.5,.54,.58,.62,.69,.75,.81,.87,.93,.97,1.] if k==1 else [.05,.18,.26,.35,.43,.54,.65,.78,.90,1.]):
+            delay=.075 if k==1 else .045
+            if phase in (.4,.69,1.): delay=.55 if k==1 else .16
+            yield k,phase,delay
+    if B>10:
+        for k in np.unique(np.geomspace(2,B,36).round().astype(int)):
+            yield int(k),1.,.045
+
+def animation():
+    try:
+        import ipywidgets as w
+    except ImportError:
+        print("Use Section 3B in practice.md or contact your instructor.")
+        return
+    def dropdown(name,options,value,width):
+        return w.Dropdown(description=name,options=options,value=value,
+                          style={'description_width':'initial'},layout=w.Layout(width=width))
+    pop=dropdown('Population',MODELS,QUIZ,'255px')
+    size=dropdown('Sample size n',SIZES,2,'185px')
+    count=dropdown('Repetitions B',(1,5,10,100,1000,10000),1,'215px')
+    def button(label,style=''):
+        return w.Button(description=label,button_style=style,layout=w.Layout(width='145px'))
+    run=button('Run animation','primary')
+    pause=button('Pause')
+    pause.disabled=True
+    reset=button('Reset')
+    reduced=w.Checkbox(description='Skip motion',value=False,indent=False,layout=w.Layout(width='150px'))
+    caption=w.HTML()
+    chart=w.Image(format='jpeg',layout=w.Layout(width='100%',max_width='1100px'))
+    task=None
+    paused=False
+    def paint(rows,phase=1.,limits=None):
+        im=scene(pop.value,rows,phase,limits)
+        buffer=BytesIO()
+        im.save(buffer,format='JPEG',quality=91,subsampling=0)
+        chart.value=buffer.getvalue()
+    def lock(busy):
+        for control in (pop,size,count,run,reduced):control.disabled=busy
+        pause.disabled=not busy or reduced.value
+        if not busy:pause.description='Pause'
+    def clear(event=None):
+        nonlocal task,paused
+        if task is not None:task.cancel()
+        task=None
+        paused=False
+        lock(False)
+        paint(np.empty((0,size.value)))
+        caption.value=f'<b>{pop.value}</b> &nbsp; Samples = {count.value:,} · Observations per sample = {size.value}. Predict where the averages will fall.'
+    async def play():
+        nonlocal task
+        try:
+            model,n,B=pop.value,size.value,count.value
+            rows=generate(model,n,B)
+            frames=[(B,1.,0)] if reduced.value else list(make_frames(B))
+            # Keep the same x-axis throughout each run. Include every sample mean.
+            visible=np.unique([k-1 for k,_,_ in frames])
+            limits=bounds(model,np.r_[rows[visible].ravel(),rows.mean(axis=1)])
+            for k,phase,delay in frames:
+                while paused:await asyncio.sleep(.08)
+                paint(rows[:k],phase,limits)
+                action='Drawing observations' if phase<.34 else 'Predict the mean' if phase<.46 else 'Averaging' if phase<.70 else 'Plotting the mean' if phase<1 else 'Mean recorded'
+                caption.value=f'<b>Sample {k:,} of {B:,}</b> &nbsp; {action}'
+                await asyncio.sleep(delay)
+            means=rows.mean(axis=1)
+            mu,sd=parameters(model)
+            spread=f'{means.std(ddof=1):.3f}' if B>1 else '—'
+            caption.value=(f'<b>Sample means = {B:,} · Observations = {n*B:,}.</b> &nbsp; Mean of means = {means.mean():.3f} (theory {mu:g}). '
+                           f'Simulated SD of means = {spread} (theory {sd/math.sqrt(n):.3f}).')
+            if n<=5:
+                values=', '.join(f'{v:.2f}' if model!=QUIZ else str(v) for v in rows[-1])
+                caption.value+=f'<br>Last sample ({values}) &nbsp; → &nbsp; mean = {means[-1]:.2f}'
+            if B==1:
+                caption.value+='<br><small><i>Note. With B = 1, there is only one mean. The sample SD across means requires at least two repetitions.</i></small>'
+        except asyncio.CancelledError:
+            pass
+        except Exception as error:
+            caption.value='Animation stopped. '+str(error)
+        finally:
+            if task is asyncio.current_task():
+                task=None
+                lock(False)
+    def start(event):
+        nonlocal task,paused
+        if task is not None:return
+        paused=False
+        lock(True)
+        task=asyncio.get_running_loop().create_task(play())
+    def toggle(event):
+        nonlocal paused
+        paused=not paused
+        pause.description='Resume' if paused else 'Pause'
+    for ctrl in (pop,size,count):ctrl.observe(clear,names='value')
+    run.on_click(start)
+    pause.on_click(toggle)
+    reset.on_click(clear)
+    clear()
+    def group(*widgets):
+        return w.Box(list(widgets),layout=w.Layout(display='flex',flex_flow='row wrap'))
+    display(w.VBox([group(pop,size,count),group(run,pause,reset,reduced),caption,chart]))
+    return pop,size,count,run,pause,reset,reduced,caption,chart
+

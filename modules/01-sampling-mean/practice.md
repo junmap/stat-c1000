@@ -8,7 +8,7 @@
 
 A help desk has an average wait of 10 minutes. A few visitors wait a very long time. **Which would surprise you more, an average wait above 15 minutes for 5 visitors or for 80?** Record your prediction and one reason.
 
-In about 25 minutes, you’ll build a sampling distribution, investigate what changes its center, spread and shape, and use the results to revisit your prediction.
+In about 30 minutes, you’ll build a sampling distribution, investigate what changes its center, spread and shape, and use the results to revisit your prediction.
 
 **Text activity.** Use the fixed results below. Use your notes when a question asks you to record a response.
 
@@ -53,6 +53,8 @@ For $n=30$, there are $4^{30}$ ordered samples. How could we learn about their m
 
 ## 3. Explore Different Populations
 
+### 3A. Explore the Sampling Distribution
+
 What happens to the distribution of sample means when you change the population you sample from?
 
 | Population | What a single draw represents | Mean | SD |
@@ -62,7 +64,7 @@ What happens to the distribution of sample means when you change the population 
 | Normal | A value from a symmetric bell-shaped distribution | 0 | 1 |
 | Bimodal | A value from a distribution with two peaks | 0 | 1 |
 
-### Explore on Your Own
+#### Explore on Your Own
 
 Choose a population and a sample size $n$. Each row summarizes $B=10{,}000$ sample means. Try all four populations in any order. No written responses are required in this section.
 
@@ -72,7 +74,7 @@ Choose a population and a sample size $n$. Each row summarizes $B=10{,}000$ samp
 
 For another comparison, look at the two runs in Section 4A to see how the results vary with the number of repetitions.
 
-### Quiz scores
+#### Quiz scores
 
 At $n=1$, the four scores are equally likely. At $n=2$, the means form a triangular pattern. At $n=30$, the overall shape is roughly bell-shaped.
 
@@ -84,7 +86,7 @@ At $n=1$, the four scores are equally likely. At $n=2$, the means form a triangu
 | 10 | 4.996 | 5.000 | 0.703 | 0.707 |
 | 30 | 4.998 | 5.000 | 0.407 | 0.408 |
 
-### Waiting times
+#### Waiting times
 
 At $n=1$, most waits are short and a long tail extends to the right. The means at $n=5$ still have a right tail. At $n=30$, the means are more symmetric.
 
@@ -96,7 +98,7 @@ At $n=1$, most waits are short and a long tail extends to the right. The means a
 | 10 | 10.000 | 10.000 | 3.104 | 3.162 |
 | 30 | 9.989 | 10.000 | 1.812 | 1.826 |
 
-### Normal
+#### Normal
 
 The bell shape persists at every sample size. The distribution narrows as each average includes more observations.
 
@@ -108,7 +110,7 @@ The bell shape persists at every sample size. The distribution narrows as each a
 | 10 | 0.004 | 0.000 | 0.318 | 0.316 |
 | 30 | -0.001 | 0.000 | 0.183 | 0.183 |
 
-### Bimodal
+#### Bimodal
 
 At $n=1$, there are two peaks. At $n=2$, a central peak appears between two smaller ones. By $n=30$, the means form a single central mound.
 
@@ -120,9 +122,36 @@ At $n=1$, there are two peaks. At $n=2$, a central peak appears between two smal
 | 10 | -0.001 | 0.000 | 0.314 | 0.316 |
 | 30 | 0.001 | 0.000 | 0.181 | 0.183 |
 
+### 3B. Watch the Sampling Distribution Develop
+
+In 3A you saw the distribution of sample means. How does a single sample contribute to that graph?
+
+**Follow one sample.** Imagine the population at the top, a number line in the middle and a frequency graph at the bottom. With $n=2$, scores 2 and 8 land on the line. They move to their average, 5. The bar at 5 gains **one count**. We need at least two sample means to calculate their sample SD.
+
+**Build the distribution.** Follow the first five samples of an illustrative sequence. Each pair is drawn with replacement. Predict the next bar before checking the last column.
+
+| Sample | Scores | Sample mean | Updated count for this mean |
+|---:|---|---:|---|
+| 1 | 2, 8 | 5 | 1 at 5 |
+| 2 | 4, 4 | 4 | 1 at 4 |
+| 3 | 6, 8 | 7 | 1 at 7 |
+| 4 | 4, 6 | 5 | 2 at 5 |
+| 5 | 2, 4 | 3 | 1 at 3 |
+
+The five samples contain ten observations and contribute five means. Which mean occurs most often? The next 995 samples are simulated. Each column labeled 2 through 8 counts occurrences of that sample mean. Compare the counts below with the 16 ordered pairs in Section 2.
+
+| Repetitions | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 5 | 0 | 1 | 1 | 2 | 0 | 1 | 0 |
+| 10 | 0 | 3 | 3 | 2 | 1 | 1 | 0 |
+| 100 | 6 | 8 | 27 | 22 | 20 | 12 | 5 |
+| 1000 | 60 | 129 | 178 | 242 | 199 | 127 | 65 |
+
+**Explore freely.** Return to the four tables in 3A. Compare one observation per sample with 5 or 30. How would the bottom graph change? The top graph still describes the same population.
+
 ## 4. Change One Thing at a Time (Waiting Times)
 
-You’ve explored four populations. Now focus on **Waiting times** at the help desk. In Part A, change the number of repetitions $B$ while keeping the sample size fixed. In Part B, change the sample size $n$ while keeping the number of repetitions fixed.
+You’ve seen how individual observations become sample means. Now focus on **Waiting times** at the help desk. In Part A, change the number of repetitions $B$ while keeping the sample size fixed. In Part B, change the sample size $n$ while keeping the number of repetitions fixed.
 
 Individual waiting times follow a right-skewed exponential distribution with population mean $\mu=10$ minutes and population standard deviation $\sigma=10$ minutes. Each table below summarizes **sample means**, in minutes.
 
@@ -260,4 +289,4 @@ Adapted and expanded by Jun Ma, Ph.D., Department of Mathematics, Shasta College
 
 This activity builds on [El Camino College’s Sampling Distributions & Central Limit Theorem](https://ds-modules.github.io/ecc-textbook/sampling-distribution/) by the UC Berkeley Data Science Modules team. The original credits Professor Alice Martinez and developers James Geronimo, Mark Barranda and Rinrada Maneenop. [BSD 3-Clause notice](LICENSE-el-camino.txt).
 
-The Shasta College adaptation connects Example 6-3-4 to four population models, adjustable simulations and guided questions.
+The Shasta College adaptation connects Example 6-3-4 to four population models, adjustable simulations, an animated sampling demonstration and guided questions.

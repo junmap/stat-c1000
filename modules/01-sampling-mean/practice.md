@@ -1,20 +1,35 @@
-# How much can an average vary?
+# How Much Can an Average Vary?
 
-**STAT C1000 · Shasta College · Module 1 · Section 6–3**
+**STAT C1000 · Shasta College · Interactive Learning Module**
 
-*The sampling distribution of the sample mean and the Central Limit Theorem*
+*The Sampling Distribution of the Sample Mean and the Central Limit Theorem*
 
 ## 1. Predict before you calculate
 
-A help desk has an average wait of 10 minutes. A few visitors wait a very long time. **Which would surprise you more, an average wait above 15 minutes for 5 visitors or for 80?** Record your prediction and one reason.
+### How busy is the Starbucks in our library?
+
+The Starbucks in the Shasta College Library is a popular gathering place for students. Imagine you’re studying nearby for your statistics exam. Two customers arrive just seconds apart. Then more than 30 minutes pass before anyone else shows up.
+
+Suppose that during quieter afternoon hours, the time between arrivals averages **10 minutes**. Count a group of friends arriving together as one arrival. Each **waiting time** measures the gap from one arrival to the next.
+
+Two students wonder whether business has slowed down. They independently record waiting times during comparable afternoon hours.
+
+- **Student A** records 5 waiting times.
+- **Student B** records 80 waiting times across several afternoons.
+
+Both students report an average time between arrivals of **more than 15 minutes**.
+
+**If the usual arrival rate hasn’t changed, which student’s result would surprise you more? Why?**
+
+Record your prediction and one reason before examining the results.
 
 In about 30 minutes, you’ll build a sampling distribution, investigate what changes its center, spread and shape, and use the results to revisit your prediction.
 
-**Text activity.** Use the fixed results below. Use your notes when a question asks you to record a response.
+**Text activity.** Use the fixed results below. Record your responses on paper or in a document.
 
 ## 2. Build the distribution by hand
 
-Return to **Example 6-3-4**. Four students scored 2, 4, 6, and 8 points on an eight-point quiz.
+Four students scored 2, 4, 6, and 8 points on an eight-point quiz.
 
 Consider all possible random samples of size $n=2$ drawn **with replacement** from this population of four quiz scores.
 
@@ -60,7 +75,7 @@ What happens to the distribution of sample means when you change the population 
 | Population | What a single draw represents | Mean | SD |
 |---|---|---:|---:|
 | Quiz scores | One of four equally likely scores | 5 | $\sqrt{5}$ |
-| Waiting times | One wait in minutes, exponential with a long right tail | 10 | 10 |
+| Waiting times | Minutes between Starbucks arrivals, exponential with a long right tail | 10 | 10 |
 | Normal | A value from a symmetric bell-shaped distribution | 0 | 1 |
 | Bimodal | A value from a distribution with two peaks | 0 | 1 |
 
@@ -149,15 +164,21 @@ The five samples contain ten observations and contribute five means. Which mean 
 
 **Explore freely.** Return to the four tables in 3A. Compare one observation per sample with 5 or 30. How would the bottom graph change? The top graph still describes the same population.
 
-## 4. Change One Thing at a Time (Waiting Times)
+## 4. Change One Thing at a Time
 
-You’ve seen how individual observations become sample means. Now focus on **Waiting times** at the help desk. In Part A, change the number of repetitions $B$ while keeping the sample size fixed. In Part B, change the sample size $n$ while keeping the number of repetitions fixed.
+### Modeling customer arrivals at Starbucks
 
-Individual waiting times follow a right-skewed exponential distribution with population mean $\mu=10$ minutes and population standard deviation $\sigma=10$ minutes. Each table below summarizes **sample means**, in minutes.
+Return to the library. Start a timer when a customer or group arrives and stop it at the next arrival. That gap is one observation. Five gaps in a row require six arrivals. Only measure gaps within an observation session, so an overnight break never counts as a wait.
+
+For this simulation, we model arrivals as independent events occurring at a constant average rate of six per hour. The gaps between arrivals then follow a right-skewed **exponential distribution** with population mean $\mu=10$ minutes and population standard deviation $\sigma=10$ minutes.
+
+This rate is hypothetical. Actual traffic may change when classes let out or friends meet for coffee.
+
+In Part A, change the number of repetitions $B$ while keeping the sample size fixed. In Part B, change the sample size $n$ while keeping the number of repetitions fixed. Each table summarizes **sample means** in minutes.
 
 ### A. Change the Number of Repetitions $B$
 
-**Keep $n=5$ visitors per sample.** Each sample produces one average. Look at the first 100 averages, then the first 1,000, then all 10,000 from the same simulation.
+**Keep $n=5$ waiting times per sample.** Each sample produces one average. Look at the first 100 averages, then the first 1,000, then all 10,000 from the same simulation.
 
 **Predict.** Will increasing $B$ make the averages cluster more tightly around 10, or will it help us see their distribution more clearly?
 
@@ -197,9 +218,9 @@ Why does increasing the number of repetitions generally give us a more accurate 
 
 ### B. Change the Sample Size $n$
 
-**Keep $B=10{,}000$ samples.** Each panel contains the same number of averages. Each average now uses 1, 5, 30 or 80 visitors.
+**Keep $B=10{,}000$ samples.** Each panel contains the same number of averages. Each average now uses 1, 5, 30 or 80 waiting times.
 
-**Predict.** What will happen to the spread of the averages as each one includes more visitors?
+**Predict.** What will happen to the spread of the averages as each one includes more waiting times?
 
 **Run 1**
 
@@ -222,8 +243,8 @@ Why does increasing the number of repetitions generally give us a more accurate 
 **Observe**
 
 1. **Center.** Where are the means centered for all four sample sizes?
-2. **Spread.** Compare the theoretical SD at 5 and 80 visitors. By what factor does it shrink?
-3. **Shape.** Compare the right tail at 1, 30 and 80 visitors. Which distribution is becoming more symmetric? What happens to the distribution of individual waits?
+2. **Spread.** Compare the theoretical SD at 5 and 80 waiting times. By what factor does it shrink?
+3. **Shape.** Compare the right tail at 1, 30 and 80 waiting times. Which distribution is becoming more symmetric? What happens to the distribution of individual waits?
 
 **Explore**
 
@@ -257,7 +278,7 @@ Both properties hold for **every sample size**. The exact distribution accounts 
 - If the population is normal, $\bar X$ is exactly normal for every $n$.
 - For a nonnormal population, the distribution of $\bar X$ becomes approximately normal as $n$ grows. In STAT C1000 we use **$n\geq 30$ as a rule of thumb**. Some populations need fewer observations. Strong skewness or extreme values can require more.
 
-In the notation of Section 6–3, the normal model uses the mean and standard deviation as its two parameters.
+Here $N(\mu,\sigma/\sqrt{n})$ lists the mean first and the standard deviation second.
 
 $$\bar X\ \overset{\text{approx.}}{\sim}\ N\!\left(\mu,\frac{\sigma}{\sqrt{n}}\right)$$
 
@@ -267,26 +288,105 @@ $$\bar X\ \overset{\text{approx.}}{\sim}\ N\!\left(\mu,\frac{\sigma}{\sqrt{n}}\r
 2. Which change halves the standard error, increasing $B$ from 100 to 10,000 or increasing $n$ from 5 to 20?
 3. Does increasing $n$ make individual waits normally distributed?
 
-**Check your reasoning.** Each mean uses one sample. With 10,000 samples of size 20, there are 10,000 means and 200,000 individual waits. Changing the number of repetitions helps estimate the shape more precisely. Increasing the sample size from 5 to 20 divides the standard error by two, from about 4.47 to 2.24 minutes. The underlying waits still have a long right tail.
+<details>
+<summary>Show the explanation</summary>
 
-## 6. Return to the help desk
+### Check your reasoning
 
-Would an average above 15 minutes surprise you more for 5 or 80 visitors? Support your answer with one numerical comparison and explain how the shape changes. Revisit your opening prediction.
+**1. How many sample means and individual waits are generated?**
 
-**Exit question.** A classmate says, “If I simulate 10,000 samples of size 5, the sample means must be normally distributed.” How would you respond?
+- **10,000 sample means.** Each of the $B=10{,}000$ samples produces one mean.
+- **200,000 individual waits.** Each sample contains $n=20$ gaps between arrivals, so $10{,}000 \times 20 = 200{,}000$.
 
-Save your notes and follow your instructor’s directions in Canvas. This activity does not submit your work automatically.
+**2. Which change halves the standard error?**
 
+**Increase the sample size from 5 to 20.** The standard error is $\sigma/\sqrt{n}$, and the population standard deviation is 10 minutes.
 
+| Waiting times per sample | Standard error (minutes) |
+|---:|---:|
+| 5 | $10/\sqrt{5} \approx 4.47$ |
+| 20 | $10/\sqrt{20} \approx 2.24$ |
 
+Quadrupling $n$ doubles $\sqrt{n}$, so the standard error is cut in half. Increasing $B$ from 100 to 10,000 generally makes the simulation estimates more stable. The theoretical standard error stays the same.
 
+**3. Does increasing the sample size make individual waits normally distributed?**
+
+**No.** Individual gaps between arrivals remain right-skewed. As $n$ grows, the distribution of the **sample means** becomes more nearly normal.
+
+</details>
+
+## 6. Return to Starbucks
+
+Both students reported an average gap of more than 15 minutes between arrivals. Suppose the usual average is still 10 minutes. Look back at your prediction and the tables in Section 4B.
+
+1. Which result surprises you more, Student A’s average of 5 waits or Student B’s average of 80 waits?
+2. How does the standard error change from 5 to 80 waits? Support your answer with a numerical comparison.
+3. Why is an average above 15 minutes less likely for the larger sample?
+4. How does the shape of the sampling distribution change? What happens to the shape of the individual waiting times?
+
+**Reflect.** Has your thinking changed since your opening prediction? Explain what you noticed in the simulation.
+
+<details>
+<summary>Show the explanation</summary>
+
+### Check your reasoning
+
+**1. Which result is more surprising?**
+
+**Student B’s.** If arrivals still average six per hour, an average gap above 15 minutes is much more unusual across 80 waits than across 5.
+
+**2. How much does the standard error change?**
+
+Both sampling distributions have a mean of 10 minutes. Their spreads differ.
+
+| Student | Waiting times per sample | Standard error (minutes) |
+|---|---:|---:|
+| A | 5 | $10/\sqrt{5} \approx 4.47$ |
+| B | 80 | $10/\sqrt{80} \approx 1.12$ |
+
+Student B’s sample is 16 times as large, so its standard error is **one-fourth** as large. A single long gap has less influence on an average of 80 waits.
+
+**3. Why is an average above 15 minutes less likely for Student B?**
+
+The 15-minute threshold is 5 minutes above the usual mean. Using the unrounded standard errors, that distance is
+
+- **Student A** — $5/(10/\sqrt{5}) \approx 1.12$ standard errors.
+- **Student B** — $5/(10/\sqrt{80}) \approx 4.47$ standard errors.
+
+In Section 4B, compare the 90th percentiles for the two sample sizes. The upper end of the middle 80% is much closer to 10 minutes for $n=80$. Student B’s result gives stronger evidence that arrivals may have slowed. Even if no simulated average crosses 15 minutes in a particular run, it is still possible.
+
+**4. How does the shape change?**
+
+For $n=5$, the sample means still have a noticeable right tail. For $n=80$, the distribution of sample means is more nearly bell-shaped, as the Central Limit Theorem predicts. **Individual waiting times remain right-skewed.**
+
+</details>
+
+### Exit question
+
+A classmate says, “If I simulate 10,000 samples of size 5, the sample means must be normally distributed.” How would you respond? Use the Starbucks example to explain the different roles of $B$ and $n$.
+
+<details>
+<summary>Show the explanation</summary>
+
+**One possible response**
+
+Drawing 10,000 samples gives a clearer picture of the sampling distribution for $n=5$. Each average still uses only five waits, so the right tail remains visible. Increasing the number of waits **in each sample** makes the distribution of the averages more nearly normal.
+
+</details>
+
+Save your responses. If you’re using Canvas, follow your instructor’s submission directions. This activity does not submit answers automatically.
 
 ---
 
-### Adaptation and acknowledgments
+### Development and Acknowledgments
 
-Adapted and expanded by Jun Ma, Ph.D., Department of Mathematics, Shasta College.
+**Redesigned and substantially expanded by Jun Ma, Ph.D.**  
+Department of Mathematics, Shasta College
 
-This activity builds on [El Camino College’s Sampling Distributions & Central Limit Theorem](https://ds-modules.github.io/ecc-textbook/sampling-distribution/) by the UC Berkeley Data Science Modules team. The original credits Professor Alice Martinez and developers James Geronimo, Mark Barranda and Rinrada Maneenop. [BSD 3-Clause notice](LICENSE-el-camino.txt).
+The Shasta College redesign connects a campus Starbucks investigation with an exact calculation using quiz scores, four population models, adjustable simulations, an animated sampling demonstration, and guided questions with worked explanations.
 
-The Shasta College adaptation connects Example 6-3-4 to four population models, adjustable simulations, an animated sampling demonstration and guided questions.
+This module builds on [El Camino College’s Sampling Distributions & Central Limit Theorem](https://ds-modules.github.io/ecc-textbook/sampling-distribution/) by the UC Berkeley Data Science Modules team. The original activity credits Professor Alice Martinez and developers James Geronimo, Mark Barranda, and Rinrada Maneenop.
+
+Original materials © 2025 Berkeley Data Science Modules. [BSD 3-Clause license and notice](LICENSE-el-camino.txt).
+
+*STAT C1000 · Version 2.2.1 · Spring 2027*

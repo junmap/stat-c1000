@@ -170,7 +170,7 @@ def explore():
 
 
 LAB_VERSION = "2.2"  # Notebook compatibility
-PATCH_VERSION = "2.2.0"
+PATCH_VERSION = "2.2.1"
 REPS = (100, 1000, 10000)
 
 
@@ -207,10 +207,10 @@ def _comparison_outputs(change, seed):
     for ax,(n,b,x) in zip(axes.flat, rows):
         _wait_hist(ax,x)
         label = f"B = {b:,}" if vary_b else f"n = {n}"
-        _finish(ax, label, "Mean wait (minutes)", "Means per bin (%)",
+        _finish(ax, label, "Mean gap (minutes)", "Means per bin (%)",
                 (0,40), range(0,41,10), 10)
     axes.flat[0].set_ylim(0,max(bar.get_height() for ax in axes.flat for bar in ax.patches)*1.1)
-    fig.suptitle("Waiting times  |  "+("5 visitors per sample" if vary_b else "10,000 samples per panel"),
+    fig.suptitle("Waiting times  |  "+("5 gaps per sample" if vary_b else "10,000 samples per panel"),
                  color=NAVY,weight="bold")
     return summary, _png_image(fig)
 
@@ -221,7 +221,7 @@ def comparison(change, seed=2027, *, live=False):
     handles = [display(obj, display_id=True) if live else display(obj)
                for obj in (summary, chart)]
     display(Markdown("*Within this experiment the axes match. Each bar spans half a minute. "
-                     "The dashed line marks 10 minutes. All waits count, including those beyond the plot.*"))
+                     "The dashed line marks 10 minutes. The graphs stop at 40 minutes. Calculations include all values.*"))
     return handles if live else None
 
 
@@ -267,12 +267,65 @@ def experiment(change):
 
 
 def check():
-    display(Markdown(
-        "**Check your reasoning.** Each mean uses one sample. With 10,000 samples of size 20, "
-        "there are 10,000 means and 200,000 individual waits. Changing the number of repetitions "
-        "helps estimate the shape more precisely. Increasing the sample size from 5 to 20 "
-        "divides the standard error by two, from about 4.47 to 2.24 minutes. "
-        "The underlying waits still have a long right tail."))
+    display(Markdown(r"""### Check your reasoning
+
+**1. How many sample means and individual waits are generated?**
+
+- **10,000 sample means.** Each of the $B=10{,}000$ samples produces one mean.
+- **200,000 individual waits.** Each sample contains $n=20$ gaps between arrivals, so $10{,}000 \times 20 = 200{,}000$.
+
+**2. Which change halves the standard error?**
+
+**Increase the sample size from 5 to 20.** The standard error is $\sigma/\sqrt{n}$, and the population standard deviation is 10 minutes.
+
+| Waiting times per sample | Standard error (minutes) |
+|---:|---:|
+| 5 | $10/\sqrt{5} \approx 4.47$ |
+| 20 | $10/\sqrt{20} \approx 2.24$ |
+
+Quadrupling $n$ doubles $\sqrt{n}$, so the standard error is cut in half. Increasing $B$ from 100 to 10,000 generally makes the simulation estimates more stable. The theoretical standard error stays the same.
+
+**3. Does increasing the sample size make individual waits normally distributed?**
+
+**No.** Individual gaps between arrivals remain right-skewed. As $n$ grows, the distribution of the **sample means** becomes more nearly normal."""))
+
+
+def starbucks_solution():
+    display(Markdown(r"""### Check your reasoning
+
+**1. Which result is more surprising?**
+
+**Student B’s.** If arrivals still average six per hour, an average gap above 15 minutes is much more unusual across 80 waits than across 5.
+
+**2. How much does the standard error change?**
+
+Both sampling distributions have a mean of 10 minutes. Their spreads differ.
+
+| Student | Waiting times per sample | Standard error (minutes) |
+|---|---:|---:|
+| A | 5 | $10/\sqrt{5} \approx 4.47$ |
+| B | 80 | $10/\sqrt{80} \approx 1.12$ |
+
+Student B’s sample is 16 times as large, so its standard error is **one-fourth** as large. A single long gap has less influence on an average of 80 waits.
+
+**3. Why is an average above 15 minutes less likely for Student B?**
+
+The 15-minute threshold is 5 minutes above the usual mean. Using the unrounded standard errors, that distance is
+
+- **Student A** — $5/(10/\sqrt{5}) \approx 1.12$ standard errors.
+- **Student B** — $5/(10/\sqrt{80}) \approx 4.47$ standard errors.
+
+On the Section 4B graphs, look to the right of 15 minutes. Far fewer of the averages for $n=80$ fall there. Student B’s result gives stronger evidence that arrivals may have slowed. Even if no simulated average crosses 15 minutes in a particular run, it is still possible.
+
+**4. How does the shape change?**
+
+For $n=5$, the sample means still have a noticeable right tail. For $n=80$, the distribution of sample means is more nearly bell-shaped, as the Central Limit Theorem predicts. **Individual waiting times remain right-skewed.**"""))
+
+
+def exit_solution():
+    display(Markdown(r"""**One possible response**
+
+Drawing 10,000 samples gives a clearer picture of the sampling distribution for $n=5$. Each average still uses only five waits, so the right tail remains visible. Increasing the number of waits **in each sample** makes the distribution of the averages more nearly normal."""))
 
 
 # Section 3B. The live animation uses the same population models as Section 3A.

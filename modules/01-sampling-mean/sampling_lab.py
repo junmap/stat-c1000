@@ -48,16 +48,20 @@ def quiz():
     display(Markdown(chr(10).join(lines)))
 
 
-def _display_png(fig):
+def _png_image(fig):
     """Render before closing so a live Matplotlib canvas is never required."""
     try:
         with BytesIO() as buffer:
             fig.savefig(buffer, format="png", dpi=115, facecolor="white",
                         transparent=False, bbox_inches="tight")
             payload = buffer.getvalue()
-        display(Image(data=payload, format="png", width=round(95*fig.get_figwidth())))
+        return Image(data=payload, format="png", width=round(95*fig.get_figwidth()))
     finally:
         plt.close(fig)
+
+
+def _display_png(fig):
+    display(_png_image(fig))
 
 
 def _finish(ax, title, xlabel, ylabel, lim, ticks, mu):
@@ -161,7 +165,7 @@ def explore():
 
 
 LAB_VERSION = "2.1"  # Notebook compatibility
-PATCH_VERSION = "2.1.1"
+PATCH_VERSION = "2.1.2"
 REPS = (100, 1000, 10000)
 
 
@@ -188,9 +192,9 @@ def table(rows, change, accessible=False):
     return "\n".join(lines)
 
 
-def comparison(change, seed=2027):
+def _comparison_outputs(change, seed):
     rows = experiment_rows(change, seed)
-    display(Markdown(table(rows, change)))
+    summary = Markdown(table(rows, change))
     vary_b = change == "B"
     shape = (1,3) if vary_b else (2,2)
     fig, axes = plt.subplots(*shape, figsize=(10,3.2 if vary_b else 5.7),
@@ -203,9 +207,17 @@ def comparison(change, seed=2027):
     axes.flat[0].set_ylim(0,max(bar.get_height() for ax in axes.flat for bar in ax.patches)*1.1)
     fig.suptitle("Waiting times  |  "+("5 visitors per sample" if vary_b else "10,000 samples per panel"),
                  color=NAVY,weight="bold")
-    _display_png(fig)
+    return summary, _png_image(fig)
+
+
+def comparison(change, seed=2027, *, live=False):
+    # Send both outputs directly to the notebook, including the initial plot.
+    summary, chart = _comparison_outputs(change, seed)
+    handles = [display(obj, display_id=True) if live else display(obj)
+               for obj in (summary, chart)]
     display(Markdown("*Within this experiment the axes match. Each bar spans half a minute. "
                      "The dashed line marks 10 minutes. All waits count, including those beyond the plot.*"))
+    return handles if live else None
 
 
 def experiment(change):
@@ -215,6 +227,26 @@ def experiment(change):
         comparison(change)
         return
     button = w.Button(description="Draw again",icon="refresh",tooltip="Repeat all panels with fresh samples")
+    if change == "B":
+        # Use direct cell output instead of capturing images inside Output.
+        display(button)
+        handles = comparison(change, live=True)
+        current_seed = 2027
+        def redraw_b(event):
+            nonlocal current_seed
+            current_seed += 1
+            button.disabled = True
+            try:
+                outputs = _comparison_outputs(change, current_seed)
+                for handle, obj in zip(handles, outputs):
+                    if handle is None:
+                        display(obj)
+                    else:
+                        handle.update(obj)
+            finally:
+                button.disabled = False
+        button.on_click(redraw_b)
+        return
     out = w.Output()
     seed = 2027
     def update(event=None):

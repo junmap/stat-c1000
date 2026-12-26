@@ -14,9 +14,11 @@ In about 25 minutes, you’ll build a sampling distribution, investigate what ch
 
 ## 2. Build the distribution by hand
 
-Return to **Example 6-3-4**. Four students scored 2, 4, 6 and 8 points on an eight-point quiz.
+Return to **Example 6-3-4**. Four students scored 2, 4, 6, and 8 points on an eight-point quiz.
 
-Take a **random sample of size $n=2$ with replacement**. Draw one name, record the score, then return the name before drawing again. Each student has the same chance on each draw. You can get the same score twice.
+Consider all possible random samples of size $n=2$ drawn **with replacement** from this population of four quiz scores.
+
+Each score is equally likely to be selected on each draw. Because sampling is performed with replacement, the same score may be selected twice.
 
 One ordered pair, $(2,8)$, gives one sample mean, $\bar x=(2+8)/2=5$. Does $(8,2)$ give a different sample? A different mean?
 

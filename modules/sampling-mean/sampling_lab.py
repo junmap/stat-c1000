@@ -170,7 +170,7 @@ def explore():
 
 
 LAB_VERSION = "2.2"  # Notebook compatibility
-PATCH_VERSION = "2.2.1"
+PATCH_VERSION = "2.2.2"
 REPS = (100, 1000, 10000)
 
 

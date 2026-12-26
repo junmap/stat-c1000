@@ -14,7 +14,7 @@ For local use, install the packages in `requirements.txt` and open the notebook 
 
 ## Development and Acknowledgments
 
-**Redesigned and expanded by Jun Ma, Ph.D.**  
+Redesigned and expanded by Jun Ma, Ph.D.  
 Department of Mathematics, Shasta College
 
 The Shasta College redesign connects a campus Starbucks investigation with an exact calculation using quiz scores, four population models, adjustable simulations, an animated sampling demonstration, and guided questions with worked explanations.
@@ -23,4 +23,4 @@ This module builds on [El Camino College’s Sampling Distributions & Central Li
 
 Original materials © 2025 Berkeley Data Science Modules. [BSD 3-Clause license and notice](modules/sampling-mean/LICENSE-el-camino.txt).
 
-*STAT C1000 · Version 2.2.1 · Spring 2027*
+*STAT C1000 · Version 2.2.2 · Spring 2027*

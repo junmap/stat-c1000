@@ -27,7 +27,13 @@ In about 30 minutes, you’ll build a sampling distribution, investigate what ch
 
 **Text activity.** Use the fixed results below. Record your responses on paper or in a document.
 
-## 2. Build the distribution by hand
+## 2. Build the Distribution by Hand
+
+Before we address the Starbucks question, let’s explore a simpler example to understand how a sampling distribution is formed.
+
+Waiting times can take infinitely many possible values, so we can’t list every possible sample. With just four quiz scores, however, we can list every possible sample of size two and calculate its mean.
+
+This will help us understand what the computer is doing when we simulate thousands of samples later in this module.
 
 Four students scored 2, 4, 6, and 8 points on an eight-point quiz.
 
@@ -68,9 +74,13 @@ For $n=30$, there are $4^{30}$ ordered samples. How could we learn about their m
 
 ## 3. Explore Different Populations
 
-### 3A. Explore the Sampling Distribution
+In the previous section, we constructed a sampling distribution by hand from a small population. Now we’ll use computer simulations to explore a broader question.
 
-What happens to the distribution of sample means when you change the population you sample from?
+**How does the shape of a population affect the distribution of sample means?**
+
+We’ll investigate four different populations and observe what happens to the center, spread, and shape of their sampling distributions as the sample size increases.
+
+### 3A. Explore the Sampling Distribution
 
 | Population | What a single draw represents | Mean | SD |
 |---|---|---:|---:|
@@ -380,7 +390,7 @@ Save your responses. If you’re using Canvas, follow your instructor’s submis
 
 ### Development and Acknowledgments
 
-**Redesigned and expanded by Jun Ma, Ph.D.**  
+Redesigned and expanded by Jun Ma, Ph.D.  
 Department of Mathematics, Shasta College
 
 The Shasta College redesign connects a campus Starbucks investigation with an exact calculation using quiz scores, four population models, adjustable simulations, an animated sampling demonstration, and guided questions with worked explanations.
@@ -389,4 +399,4 @@ This module builds on [El Camino College’s Sampling Distributions & Central Li
 
 Original materials © 2025 Berkeley Data Science Modules. [BSD 3-Clause license and notice](LICENSE-el-camino.txt).
 
-*STAT C1000 · Version 2.2.1 · Spring 2027*
+*STAT C1000 · Version 2.2.2 · Spring 2027*

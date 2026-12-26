@@ -118,6 +118,21 @@ We’ll investigate four different populations and observe what happens to the c
 | Normal | A value from a symmetric bell-shaped distribution | 0 | 1 |
 | Bimodal | A value from a distribution with two peaks | 0 | 1 |
 
+#### Understanding the Simulation
+
+Before you begin, let's distinguish between three important terms:
+
+- **An observation** is a single value drawn from a population.
+- **A sample** is a collection of $n$ observations drawn from a population.
+- **A sample mean** is the average of the $n$ observations in a sample.
+
+In the simulation:
+
+- **Sample size $n$** is the number of observations in each sample.
+- **Repetitions $B$** is the number of random samples drawn. Each sample produces one sample mean.
+
+**Example.** If $n=5$ and $B=1{,}000$, the simulation draws 1,000 random samples, each containing 5 observations. This produces 1,000 sample means from a total of 5,000 individual observations.
+
 #### Explore on Your Own
 
 Choose a population and a sample size $n$. Each row summarizes $B=10{,}000$ sample means. Try all four populations in any order. No written responses are required in this section.

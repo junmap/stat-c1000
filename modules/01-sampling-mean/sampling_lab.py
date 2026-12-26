@@ -94,8 +94,8 @@ def show_run(model=QUIZ, n=2, repeats=10000, seed=2027):
     if n > 5:
         first += ", …"
     display(Markdown(
-        f"**First sample** ($n={n}$) · {first} &nbsp; → &nbsp; "
-        rf"$\bar x={means[0]:.2f}$ (using all {n} values)"+ "\n\n"
+        f"**First sample** ($n={n}$): {first} &nbsp; → &nbsp; "
+        rf"$\bar x={means[0]:.2f}$" + (f" (using all {n} values)" if n > 5 else "") + "\n\n"
         f"**{repeats:,} samples** × **{n} observations** → **{repeats:,} sample means**\n\n"
         "| Distribution | Mean | Standard deviation |\n|---|---:|---:|\n"
         rf"| Population | $\mu={mu:g}$ | $\sigma={sigma:.3f}$ |" + "\n"
@@ -165,7 +165,7 @@ def explore():
 
 
 LAB_VERSION = "2.1"  # Notebook compatibility
-PATCH_VERSION = "2.1.2"
+PATCH_VERSION = "2.1.4"
 REPS = (100, 1000, 10000)
 
 

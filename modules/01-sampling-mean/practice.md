@@ -10,7 +10,7 @@ A help desk has an average wait of 10 minutes. A few visitors wait a very long t
 
 In about 25 minutes, you’ll build a sampling distribution, investigate what changes its center, spread and shape, and use the results to revisit your prediction.
 
-**Text activity.** Use the fixed results below. Record answers in your notes.
+**Text activity.** Use the fixed results below. Use your notes when a question asks you to record a response.
 
 ## 2. Build the distribution by hand
 
@@ -51,9 +51,9 @@ The **sampling distribution of the sample mean** gives the possible sample means
 
 For $n=30$, there are $4^{30}$ ordered samples. How could we learn about their means without listing every sample?
 
-## 3. Explore four populations
+## 3. Explore Different Populations
 
-Each simulated sample contains $n$ independent draws. We repeat the process $B$ times and keep one mean per sample.
+What happens to the distribution of sample means when you change the population you sample from?
 
 | Population | What a single draw represents | Mean | SD |
 |---|---|---:|---:|
@@ -62,31 +62,71 @@ Each simulated sample contains $n$ independent draws. We repeat the process $B$ 
 | Normal | A value from a symmetric bell-shaped distribution | 0 | 1 |
 | Bimodal | A value from a distribution with two peaks | 0 | 1 |
 
-Read the results below for 10,000 samples per row. For quiz scores, compare the simulated values at $n=2$ with the exact values. As $n$ rises from 1 to 2 to 30, the shape changes from uniform to triangular to roughly bell-shaped. Normal sample means remain normal for every sample size. The bimodal population has two peaks that give way to one central mound in the distribution of means. Can two populations with different shapes have the same mean and SD?
+### Explore on Your Own
 
-| Population | n | Simulated mean | Simulated SD |
-|---|---:|---:|---:|
-| Quiz scores | 1 | 5.010 | 2.221 |
-| Quiz scores | 2 | 5.003 | 1.557 |
-| Quiz scores | 5 | 5.001 | 1.002 |
-| Quiz scores | 10 | 4.996 | 0.703 |
-| Quiz scores | 30 | 4.998 | 0.407 |
-| Normal | 1 | 0.011 | 1.004 |
-| Normal | 2 | 0.012 | 0.713 |
-| Normal | 5 | 0.010 | 0.452 |
-| Normal | 10 | 0.004 | 0.318 |
-| Normal | 30 | -0.001 | 0.183 |
-| Bimodal | 1 | 0.012 | 0.999 |
-| Bimodal | 2 | 0.002 | 0.704 |
-| Bimodal | 5 | 0.003 | 0.446 |
-| Bimodal | 10 | -0.001 | 0.314 |
-| Bimodal | 30 | 0.001 | 0.181 |
+Choose a population and a sample size $n$. Each row summarizes $B=10{,}000$ sample means. Try all four populations in any order. No written responses are required in this section.
 
-## 4. Change one thing at a time
+- **Center** — Compare the simulated mean with the theoretical mean $\mu_{\bar X}$.
+- **Spread** — Compare the simulated SD with the theoretical SD $\sigma_{\bar X}$.
+- **Shape** — Use the descriptions below to compare the means with the original population.
 
-At the help desk, individual waits have a long right tail. The population mean and standard deviation are both 10 minutes. Each table below summarizes **sample means**, in minutes.
+For another comparison, look at the two runs in Section 4A to see how the results vary with the number of repetitions.
 
-### A. Change the number of repetitions B
+### Quiz scores
+
+At $n=1$, the four scores are equally likely. At $n=2$, the means form a triangular pattern. At $n=30$, the overall shape is roughly bell-shaped.
+
+| n | Simulated mean | Theoretical mean | Simulated SD | Theoretical SD |
+|---:|---:|---:|---:|---:|
+| 1 | 5.010 | 5.000 | 2.221 | 2.236 |
+| 2 | 5.003 | 5.000 | 1.557 | 1.581 |
+| 5 | 5.001 | 5.000 | 1.002 | 1.000 |
+| 10 | 4.996 | 5.000 | 0.703 | 0.707 |
+| 30 | 4.998 | 5.000 | 0.407 | 0.408 |
+
+### Waiting times
+
+At $n=1$, most waits are short and a long tail extends to the right. The means at $n=5$ still have a right tail. At $n=30$, the means are more symmetric.
+
+| n | Simulated mean | Theoretical mean | Simulated SD | Theoretical SD |
+|---:|---:|---:|---:|---:|
+| 1 | 10.159 | 10.000 | 10.167 | 10.000 |
+| 2 | 10.021 | 10.000 | 7.062 | 7.071 |
+| 5 | 10.009 | 10.000 | 4.446 | 4.472 |
+| 10 | 10.000 | 10.000 | 3.104 | 3.162 |
+| 30 | 9.989 | 10.000 | 1.812 | 1.826 |
+
+### Normal
+
+The bell shape persists at every sample size. The distribution narrows as each average includes more observations.
+
+| n | Simulated mean | Theoretical mean | Simulated SD | Theoretical SD |
+|---:|---:|---:|---:|---:|
+| 1 | 0.011 | 0.000 | 1.004 | 1.000 |
+| 2 | 0.012 | 0.000 | 0.713 | 0.707 |
+| 5 | 0.010 | 0.000 | 0.452 | 0.447 |
+| 10 | 0.004 | 0.000 | 0.318 | 0.316 |
+| 30 | -0.001 | 0.000 | 0.183 | 0.183 |
+
+### Bimodal
+
+At $n=1$, there are two peaks. At $n=2$, a central peak appears between two smaller ones. By $n=30$, the means form a single central mound.
+
+| n | Simulated mean | Theoretical mean | Simulated SD | Theoretical SD |
+|---:|---:|---:|---:|---:|
+| 1 | 0.012 | 0.000 | 0.999 | 1.000 |
+| 2 | 0.002 | 0.000 | 0.704 | 0.707 |
+| 5 | 0.003 | 0.000 | 0.446 | 0.447 |
+| 10 | -0.001 | 0.000 | 0.314 | 0.316 |
+| 30 | 0.001 | 0.000 | 0.181 | 0.183 |
+
+## 4. Change One Thing at a Time (Waiting Times)
+
+You’ve explored four populations. Now focus on **Waiting times** at the help desk. In Part A, change the number of repetitions $B$ while keeping the sample size fixed. In Part B, change the sample size $n$ while keeping the number of repetitions fixed.
+
+Individual waiting times follow a right-skewed exponential distribution with population mean $\mu=10$ minutes and population standard deviation $\sigma=10$ minutes. Each table below summarizes **sample means**, in minutes.
+
+### A. Change the Number of Repetitions $B$
 
 **Keep $n=5$ visitors per sample.** Each sample produces one average. Look at the first 100 averages, then the first 1,000, then all 10,000 from the same simulation.
 
@@ -110,9 +150,23 @@ P10, the median and P90 mark the 10th, 50th and 90th percentiles of the sample m
 | 1,000 | 9.792 | 10.000 | 4.369 | 4.472 | 4.60 | 9.22 | 15.74 |
 | 10,000 | 10.069 | 10.000 | 4.462 | 4.472 | 4.91 | 9.49 | 16.13 |
 
-Compare the two runs at each B. Which simulated mean and SD change most between runs? Which theoretical values stay fixed? At 10,000 repetitions, which side of the median has the longer gap?
+**Observe**
 
-### B. Change the sample size n
+For Run 1, record the simulated mean and standard deviation for each value of $B$.
+
+**Explore**
+
+Compare Run 1 with Run 2.
+
+1. For which value of $B$ does the simulated mean change most? What about the simulated standard deviation?
+2. Which theoretical values stay fixed?
+3. At 10,000 repetitions, compare the distance from P10 to the median with the distance from the median to P90. What do these distances suggest about right skewness?
+
+**Explain**
+
+Why does increasing the number of repetitions generally give us a more accurate picture of the sampling distribution while its theoretical mean and standard deviation stay the same?
+
+### B. Change the Sample Size $n$
 
 **Keep $B=10{,}000$ samples.** Each panel contains the same number of averages. Each average now uses 1, 5, 30 or 80 visitors.
 

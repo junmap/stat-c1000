@@ -170,7 +170,7 @@ def explore():
 
 
 LAB_VERSION = "2.2"  # Notebook compatibility
-PATCH_VERSION = "2.2.2"
+PATCH_VERSION = "2.2.3"
 REPS = (100, 1000, 10000)
 
 
@@ -293,11 +293,11 @@ Quadrupling $n$ doubles $\sqrt{n}$, so the standard error is cut in half. Increa
 def starbucks_solution():
     display(Markdown(r"""### Check your reasoning
 
-**1. Which result is more surprising?**
+**1. Interpretation. Which result is more surprising?**
 
 **Student B’s.** If arrivals still average six per hour, an average gap above 15 minutes is much more unusual across 80 waits than across 5.
 
-**2. How much does the standard error change?**
+**2. Spread. How much does the standard error change?**
 
 Both sampling distributions have a mean of 10 minutes. Their spreads differ.
 
@@ -308,16 +308,35 @@ Both sampling distributions have a mean of 10 minutes. Their spreads differ.
 
 Student B’s sample is 16 times as large, so its standard error is **one-fourth** as large. A single long gap has less influence on an average of 80 waits.
 
-**3. Why is an average above 15 minutes less likely for Student B?**
+**3. Standardization. How unusual is each sample mean?**
 
-The 15-minute threshold is 5 minutes above the usual mean. Using the unrounded standard errors, that distance is
+Use the standard error of the sample mean to calculate its z-score.
 
-- **Student A** — $5/(10/\sqrt{5}) \approx 1.12$ standard errors.
-- **Student B** — $5/(10/\sqrt{80}) \approx 4.47$ standard errors.
+$$
+z=\frac{\bar{x}-\mu}{\sigma/\sqrt{n}}
+$$
 
-On the Section 4B graphs, look to the right of 15 minutes. Far fewer of the averages for $n=80$ fall there. Student B’s result gives stronger evidence that arrivals may have slowed. Even if no simulated average crosses 15 minutes in a particular run, it is still possible.
+For this comparison, use the 15-minute threshold for both students.
 
-**4. How does the shape change?**
+**Student A** ($n=5$)
+
+$$
+z_A=\frac{15-10}{10/\sqrt{5}}\approx 1.12
+$$
+
+**Student B** ($n=80$)
+
+$$
+z_B=\frac{15-10}{10/\sqrt{80}}\approx 4.47
+$$
+
+In both cases, 15 minutes is 5 minutes above the population mean. That difference puts Student A’s average **1.12 standard errors** above the mean and Student B’s average **4.47 standard errors** above it.
+
+Under the assumed model, an average of 15 minutes is much more unusual for Student B. The original result above 15 minutes provides stronger evidence that arrivals may have slowed for Student B’s observation periods.
+
+A z-score measures distance in standard errors. For $n=5$, the sampling distribution is still right-skewed, so a standard normal table would give an unreliable estimate of the tail probability.
+
+**4. Shape. How does the distribution change?**
 
 For $n=5$, the sample means still have a noticeable right tail. For $n=80$, the distribution of sample means is more nearly bell-shaped, as the Central Limit Theorem predicts. **Individual waiting times remain right-skewed.**"""))
 

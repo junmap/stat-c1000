@@ -45,7 +45,7 @@ $$
 \bar{x}=\frac{2+8}{2}=5.
 $$
 
-Would $(8,2)$ give a different sample? A different sample mean?
+Would $(8,2)$ give a different ordered sample? A different sample mean?
 
 **Before checking**, list all ordered pairs that give a sample mean of 5. What fraction of the 16 equally likely ordered samples do they represent?
 
@@ -78,7 +78,7 @@ The **sampling distribution of the sample mean** gives the possible sample means
 
 For $n=30$, there are $4^{30}$ ordered samples. How could we learn about their means without listing every sample?
 
-### 3. Explore Different Populations
+## 3. Explore Different Populations
 
 In the previous section, we constructed a sampling distribution by hand from a small population. However, as the sample size increases, listing every possible sample quickly becomes impractical.
 
@@ -337,25 +337,35 @@ Quadrupling $n$ doubles $\sqrt{n}$, so the standard error is cut in half. Increa
 
 ## 6. Return to Starbucks
 
-Both students reported an average gap of more than 15 minutes between arrivals. Suppose the usual average is still 10 minutes. Look back at your prediction and the tables in Section 4B.
+At the beginning of this module, two students independently investigated whether business at the Starbucks in the Shasta College Library had slowed down.
 
-1. Which result surprises you more, Student A’s average of 5 waits or Student B’s average of 80 waits?
-2. How does the standard error change from 5 to 80 waits? Support your answer with a numerical comparison.
-3. Why is an average above 15 minutes less likely for the larger sample?
-4. How does the shape of the sampling distribution change? What happens to the shape of the individual waiting times?
+Both students reported an average time between arrivals of **more than 15 minutes**.
 
-**Reflect.** Has your thinking changed since your opening prediction? Explain what you noticed in the simulation.
+- **Student A** recorded 5 waiting times.
+- **Student B** recorded 80 waiting times.
+
+Suppose the population mean and standard deviation are both 10 minutes. Revisit your original prediction using what you have learned about sampling distributions and the Central Limit Theorem.
+
+1. **Interpretation.** Which student’s result surprises you more? Why?
+
+2. **Spread.** How does the standard error change when the sample size increases from 5 to 80? Support your answer with a numerical comparison.
+
+3. **Standardization.** For this calculation, suppose both students obtained a sample mean of **exactly 15 minutes**. Calculate the z-score for each sample mean. What do these z-scores tell you about how unusual each result is?
+
+4. **Shape.** How does the shape of the sampling distribution change as the sample size increases? What happens to the distribution of individual waiting times?
+
+**Reflect.** Has your thinking changed since your opening prediction? Explain what you learned from the simulation.
 
 <details>
 <summary>Show the explanation</summary>
 
 ### Check your reasoning
 
-**1. Which result is more surprising?**
+**1. Interpretation. Which result is more surprising?**
 
 **Student B’s.** If arrivals still average six per hour, an average gap above 15 minutes is much more unusual across 80 waits than across 5.
 
-**2. How much does the standard error change?**
+**2. Spread. How much does the standard error change?**
 
 Both sampling distributions have a mean of 10 minutes. Their spreads differ.
 
@@ -366,16 +376,35 @@ Both sampling distributions have a mean of 10 minutes. Their spreads differ.
 
 Student B’s sample is 16 times as large, so its standard error is **one-fourth** as large. A single long gap has less influence on an average of 80 waits.
 
-**3. Why is an average above 15 minutes less likely for Student B?**
+**3. Standardization. How unusual is each sample mean?**
 
-The 15-minute threshold is 5 minutes above the usual mean. Using the unrounded standard errors, that distance is
+Use the standard error of the sample mean to calculate its z-score.
 
-- **Student A** — $5/(10/\sqrt{5}) \approx 1.12$ standard errors.
-- **Student B** — $5/(10/\sqrt{80}) \approx 4.47$ standard errors.
+$$
+z=\frac{\bar{x}-\mu}{\sigma/\sqrt{n}}
+$$
 
-In Section 4B, compare the 90th percentiles for the two sample sizes. The upper end of the middle 80% is much closer to 10 minutes for $n=80$. Student B’s result gives stronger evidence that arrivals may have slowed. Even if no simulated average crosses 15 minutes in a particular run, it is still possible.
+For this comparison, use the 15-minute threshold for both students.
 
-**4. How does the shape change?**
+**Student A** ($n=5$)
+
+$$
+z_A=\frac{15-10}{10/\sqrt{5}}\approx 1.12
+$$
+
+**Student B** ($n=80$)
+
+$$
+z_B=\frac{15-10}{10/\sqrt{80}}\approx 4.47
+$$
+
+In both cases, 15 minutes is 5 minutes above the population mean. That difference puts Student A’s average **1.12 standard errors** above the mean and Student B’s average **4.47 standard errors** above it.
+
+Under the assumed model, an average of 15 minutes is much more unusual for Student B. The original result above 15 minutes provides stronger evidence that arrivals may have slowed for Student B’s observation periods.
+
+A z-score measures distance in standard errors. For $n=5$, the sampling distribution is still right-skewed, so a standard normal table would give an unreliable estimate of the tail probability.
+
+**4. Shape. How does the distribution change?**
 
 For $n=5$, the sample means still have a noticeable right tail. For $n=80$, the distribution of sample means is more nearly bell-shaped, as the Central Limit Theorem predicts. **Individual waiting times remain right-skewed.**
 
@@ -409,4 +438,4 @@ This module builds on [El Camino College’s Sampling Distributions & Central Li
 
 Original materials © 2025 Berkeley Data Science Modules. [BSD 3-Clause license and notice](LICENSE-el-camino.txt).
 
-*STAT C1000 · Version 2.2.2 · Spring 2027*
+*STAT C1000 · Version 2.2.3 · Spring 2027*

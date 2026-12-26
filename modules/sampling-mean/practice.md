@@ -380,7 +380,7 @@ Save your responses. If you’re using Canvas, follow your instructor’s submis
 
 ### Development and Acknowledgments
 
-**Redesigned and substantially expanded by Jun Ma, Ph.D.**  
+**Redesigned and expanded by Jun Ma, Ph.D.**  
 Department of Mathematics, Shasta College
 
 The Shasta College redesign connects a campus Starbucks investigation with an exact calculation using quiz scores, four population models, adjustable simulations, an animated sampling demonstration, and guided questions with worked explanations.

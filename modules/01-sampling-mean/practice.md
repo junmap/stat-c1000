@@ -136,11 +136,19 @@ Compare the two runs at each B. Which simulated mean and SD change most between 
 | 30 | 10.008 | 10.000 | 1.827 | 1.826 | 7.76 | 9.89 | 12.41 |
 | 80 | 10.018 | 10.000 | 1.120 | 1.118 | 8.60 | 9.97 | 11.48 |
 
+**Observe**
+
 1. **Center.** Where are the means centered for all four sample sizes?
 2. **Spread.** Compare the theoretical SD at 5 and 80 visitors. By what factor does it shrink?
 3. **Shape.** Compare the right tail at 1, 30 and 80 visitors. Which distribution is becoming more symmetric? What happens to the distribution of individual waits?
 
-Compare P10 to P90 at each sample size. How does this interval change? Check whether the same pattern holds in both runs.
+**Explore**
+
+Compare Run 1 and Run 2 at each sample size. Use the interval from P10 to P90 to compare spread and the distances on either side of the median to assess symmetry. Do your observations about center, spread, and shape remain consistent?
+
+**Explain**
+
+Why does the sampling distribution of the sample mean have less variability when $n=80$ than when $n=5$, even though both simulations use 10,000 repetitions?
 
 ## 5. Connect the simulation to theory
 
